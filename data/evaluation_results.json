@@ -1,0 +1,84 @@
+{
+  "baseline": {
+    "metrics": {
+      "bleu": 46.46,
+      "rouge_1": 0.4469,
+      "rouge_L": 0.4245,
+      "distinct_1": 0.1721,
+      "distinct_2": 0.2941,
+      "title_length": {
+        "avg_words": 2.27,
+        "max_words": 3
+      },
+      "summary_length": {
+        "avg_words": 15.17,
+        "max_words": 16
+      }
+    },
+    "faithfulness": {
+      "faithfulness_rate_percent": 100.0,
+      "hallucination_rate_percent": 0.0,
+      "total_evaluated": 30,
+      "faithful_count": 30,
+      "error_examples": []
+    },
+    "sample_predictions": [
+      {
+        "title": "WAR OF ATTRITION!",
+        "summary": "8 dakikalık dişe diş mücadelede 4 batarya yerleştirildi ancak 8 düşürme sonrası direniş çöktü.",
+        "full_text": "WAR OF ATTRITION! 8 dakikalık dişe diş mücadelede 4 batarya yerleştirildi ancak 8 düşürme sonrası direniş çöktü."
+      },
+      {
+        "title": "SWIFT MASSACRE!",
+        "summary": "Avcı kaçışa fırsat tanımadı: 0/3 kaçanla sadece 0 bataryanın ardından 2 dakikada tüm ekip avlandı.",
+        "full_text": "SWIFT MASSACRE! Avcı kaçışa fırsat tanımadı: 0/3 kaçanla sadece 0 bataryanın ardından 2 dakikada tüm ekip avlandı."
+      },
+      {
+        "title": "LONE SURVIVOR!",
+        "summary": "İki arkadaşı düşen son kaçan, 5. bataryayı takarak 7 dakikalık gerilimin ardından tek başına kurtuldu.",
+        "full_text": "LONE SURVIVOR! İki arkadaşı düşen son kaçan, 5. bataryayı takarak 7 dakikalık gerilimin ardından tek başına kurtuldu."
+      }
+    ]
+  },
+  "learned_model": {
+    "metrics": {
+      "bleu": 36.59,
+      "rouge_1": 0.3466,
+      "rouge_L": 0.3293,
+      "distinct_1": 0.4677,
+      "distinct_2": 0.736,
+      "title_length": {
+        "avg_words": 2.27,
+        "max_words": 4
+      },
+      "summary_length": {
+        "avg_words": 14.77,
+        "max_words": 16
+      }
+    },
+    "faithfulness": {
+      "faithfulness_rate_percent": 100.0,
+      "hallucination_rate_percent": 0.0,
+      "total_evaluated": 30,
+      "faithful_count": 30,
+      "error_examples": []
+    },
+    "sample_predictions": [
+      {
+        "title": "KANLI DİRENİŞ!",
+        "summary": "8 dakikalık yıpratma savaşında 4 canlandırma yapıldı ama 0 kaçanla avcının mutlak üstünlüğü perçinlendi.",
+        "full_text": "KANLI DİRENİŞ! 8 dakikalık yıpratma savaşında 4 canlandırma yapıldı ama 0 kaçanla avcının mutlak üstünlüğü perçinlendi."
+      },
+      {
+        "title": "BRUTAL SLAUGHTER!",
+        "summary": "Avcı kaçışa fırsat tanımadı: 0/3 kaçanla sadece 0 bataryanın ardından 2 dakikada tüm ekip avlandı.",
+        "full_text": "BRUTAL SLAUGHTER! Avcı kaçışa fırsat tanımadı: 0/3 kaçanla sadece 0 bataryanın ardından 2 dakikada tüm ekip avlandı."
+      },
+      {
+        "title": "KRİTİK HAMLE!",
+        "summary": "İki arkadaşı düşen son kaçan, 5. bataryayı takarak 7 dakikalık gerilimin ardından tek başına kurtuldu.",
+        "full_text": "KRİTİK HAMLE! İki arkadaşı düşen son kaçan, 5. bataryayı takarak 7 dakikalık gerilimin ardından tek başına kurtuldu."
+      }
+    ]
+  }
+}

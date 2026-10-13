@@ -1,0 +1,902 @@
+[
+  {
+    "match_id": "ECHO_182",
+    "scenario_type": "EARLY_COLLAPSE",
+    "telemetry": {
+      "result": "HUNTER_VICTORY",
+      "duration_seconds": 264,
+      "duration_formatted": "04:24",
+      "escaped_count": 0,
+      "total_runners": 3,
+      "batteries_placed": 1,
+      "total_batteries": 5,
+      "hunter_downs": 3,
+      "runner_revives": 0
+    },
+    "linearized_input": "result: HUNTER_VICTORY | duration: 04:24 | escaped: 0/3 | batteries: 1/5 | downs: 3 | revives: 0",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "FAILED RITUAL!",
+        "summary": "Ritüel henüz 1 bataryadayken çöktü; Avcı 4 dakikada 3 düşürme ile kaçanlara şans tanımadı.",
+        "full_text": "FAILED RITUAL! Ritüel henüz 1 bataryadayken çöktü; Avcı 4 dakikada 3 düşürme ile kaçanlara şans tanımadı."
+      },
+      {
+        "ref_id": 2,
+        "title": "YARIDA KALAN RİTÜEL!",
+        "summary": "4 dakikalık kısa serüven: 1 batarya tamamlanabildi ve tüm kaçanlar (0/3) elendi.",
+        "full_text": "YARIDA KALAN RİTÜEL! 4 dakikalık kısa serüven: 1 batarya tamamlanabildi ve tüm kaçanlar (0/3) elendi."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_075",
+    "scenario_type": "ATTRITION_HUNT",
+    "telemetry": {
+      "result": "HUNTER_VICTORY",
+      "duration_seconds": 596,
+      "duration_formatted": "09:56",
+      "escaped_count": 0,
+      "total_runners": 3,
+      "batteries_placed": 2,
+      "total_batteries": 5,
+      "hunter_downs": 5,
+      "runner_revives": 6
+    },
+    "linearized_input": "result: HUNTER_VICTORY | duration: 09:56 | escaped: 0/3 | batteries: 2/5 | downs: 5 | revives: 6",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "RELENTLESS HUNT!",
+        "summary": "10 dakikalık dişe diş mücadelede 2 batarya yerleştirildi ancak 5 düşürme sonrası direniş çöktü.",
+        "full_text": "RELENTLESS HUNT! 10 dakikalık dişe diş mücadelede 2 batarya yerleştirildi ancak 5 düşürme sonrası direniş çöktü."
+      },
+      {
+        "ref_id": 2,
+        "title": "AMANSIZ TAKİP!",
+        "summary": "Kaçanların 2 bataryalık gayreti yetmedi; 10 dakikalık gerilimde avcı adım adım zafere yürüdü.",
+        "full_text": "AMANSIZ TAKİP! Kaçanların 2 bataryalık gayreti yetmedi; 10 dakikalık gerilimde avcı adım adım zafere yürüdü."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_066",
+    "scenario_type": "ATTRITION_HUNT",
+    "telemetry": {
+      "result": "HUNTER_VICTORY",
+      "duration_seconds": 590,
+      "duration_formatted": "09:50",
+      "escaped_count": 0,
+      "total_runners": 3,
+      "batteries_placed": 3,
+      "total_batteries": 5,
+      "hunter_downs": 7,
+      "runner_revives": 6
+    },
+    "linearized_input": "result: HUNTER_VICTORY | duration: 09:50 | escaped: 0/3 | batteries: 3/5 | downs: 7 | revives: 6",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "BLOODY RESISTANCE!",
+        "summary": "Uzun süren amansız kovalamaca: 3 batarya ve 6 kurtarmaya rağmen 10 dakikada sıfır kaçanla sonlandı.",
+        "full_text": "BLOODY RESISTANCE! Uzun süren amansız kovalamaca: 3 batarya ve 6 kurtarmaya rağmen 10 dakikada sıfır kaçanla sonlandı."
+      },
+      {
+        "ref_id": 2,
+        "title": "KANLI DİRENİŞ!",
+        "summary": "Avcı sabırla avladı; 10 dakikada 7 düşürme ile 3 bataryaya ulaşan tüm kaçanları etkisiz kıldı.",
+        "full_text": "KANLI DİRENİŞ! Avcı sabırla avladı; 10 dakikada 7 düşürme ile 3 bataryaya ulaşan tüm kaçanları etkisiz kıldı."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_036",
+    "scenario_type": "RITUAL_COMPLETED_BUT_AMBUSHED",
+    "telemetry": {
+      "result": "HUNTER_VICTORY",
+      "duration_seconds": 483,
+      "duration_formatted": "08:03",
+      "escaped_count": 0,
+      "total_runners": 3,
+      "batteries_placed": 5,
+      "total_batteries": 5,
+      "hunter_downs": 9,
+      "runner_revives": 3
+    },
+    "linearized_input": "result: HUNTER_VICTORY | duration: 08:03 | escaped: 0/3 | batteries: 5/5 | downs: 9 | revives: 3",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "RITUAL SHATTERED!",
+        "summary": "Tüm bataryalar sunağa taşınsa da Avcı kapıyı tuttu; 9 düşürme sonrası 0 kişi kurtulabildi.",
+        "full_text": "RITUAL SHATTERED! Tüm bataryalar sunağa taşınsa da Avcı kapıyı tuttu; 9 düşürme sonrası 0 kişi kurtulabildi."
+      },
+      {
+        "ref_id": 2,
+        "title": "KIRILAN RİTÜEL!",
+        "summary": "Kaçanlar 5 bataryayı taktı fakat son kapıda ezildi; 8 dakikalık direnişte kaçan sayısı 0 oldu.",
+        "full_text": "KIRILAN RİTÜEL! Kaçanlar 5 bataryayı taktı fakat son kapıda ezildi; 8 dakikalık direnişte kaçan sayısı 0 oldu."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_055",
+    "scenario_type": "RITUAL_COMPLETED_BUT_AMBUSHED",
+    "telemetry": {
+      "result": "HUNTER_VICTORY",
+      "duration_seconds": 464,
+      "duration_formatted": "07:44",
+      "escaped_count": 0,
+      "total_runners": 3,
+      "batteries_placed": 5,
+      "total_batteries": 5,
+      "hunter_downs": 7,
+      "runner_revives": 4
+    },
+    "linearized_input": "result: HUNTER_VICTORY | duration: 07:44 | escaped: 0/3 | batteries: 5/5 | downs: 7 | revives: 4",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "RITUAL SHATTERED!",
+        "summary": "Tüm bataryalar sunağa taşınsa da Avcı kapıyı tuttu; 7 düşürme sonrası 0 kişi kurtulabildi.",
+        "full_text": "RITUAL SHATTERED! Tüm bataryalar sunağa taşınsa da Avcı kapıyı tuttu; 7 düşürme sonrası 0 kişi kurtulabildi."
+      },
+      {
+        "ref_id": 2,
+        "title": "KIRILAN RİTÜEL!",
+        "summary": "Kaçanlar 5 bataryayı taktı fakat son kapıda ezildi; 8 dakikalık direnişte kaçan sayısı 0 oldu.",
+        "full_text": "KIRILAN RİTÜEL! Kaçanlar 5 bataryayı taktı fakat son kapıda ezildi; 8 dakikalık direnişte kaçan sayısı 0 oldu."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_078",
+    "scenario_type": "ATTRITION_HUNT",
+    "telemetry": {
+      "result": "HUNTER_VICTORY",
+      "duration_seconds": 529,
+      "duration_formatted": "08:49",
+      "escaped_count": 0,
+      "total_runners": 3,
+      "batteries_placed": 4,
+      "total_batteries": 5,
+      "hunter_downs": 8,
+      "runner_revives": 4
+    },
+    "linearized_input": "result: HUNTER_VICTORY | duration: 08:49 | escaped: 0/3 | batteries: 4/5 | downs: 8 | revives: 4",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "EXHAUSTION CLAIMS ALL!",
+        "summary": "Kaçanlar 4 kez birbirini kurtardı fakat 9 dakika sonunda Avcı 4 bataryada kalan ekibi tüketti.",
+        "full_text": "EXHAUSTION CLAIMS ALL! Kaçanlar 4 kez birbirini kurtardı fakat 9 dakika sonunda Avcı 4 bataryada kalan ekibi tüketti."
+      },
+      {
+        "ref_id": 2,
+        "title": "TÜKENEN UMUTLAR!",
+        "summary": "9 dakikalık yıpratma savaşında 4 canlandırma yapıldı ama 0 kaçanla avcının mutlak üstünlüğü perçinlendi.",
+        "full_text": "TÜKENEN UMUTLAR! 9 dakikalık yıpratma savaşında 4 canlandırma yapıldı ama 0 kaçanla avcının mutlak üstünlüğü perçinlendi."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_053",
+    "scenario_type": "RITUAL_COMPLETED_BUT_AMBUSHED",
+    "telemetry": {
+      "result": "HUNTER_VICTORY",
+      "duration_seconds": 454,
+      "duration_formatted": "07:34",
+      "escaped_count": 0,
+      "total_runners": 3,
+      "batteries_placed": 5,
+      "total_batteries": 5,
+      "hunter_downs": 9,
+      "runner_revives": 4
+    },
+    "linearized_input": "result: HUNTER_VICTORY | duration: 07:34 | escaped: 0/3 | batteries: 5/5 | downs: 9 | revives: 4",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "AMBUSH AT GATE!",
+        "summary": "Tüm bataryalar sunağa taşınsa da Avcı kapıyı tuttu; 9 düşürme sonrası 0 kişi kurtulabildi.",
+        "full_text": "AMBUSH AT GATE! Tüm bataryalar sunağa taşınsa da Avcı kapıyı tuttu; 9 düşürme sonrası 0 kişi kurtulabildi."
+      },
+      {
+        "ref_id": 2,
+        "title": "KAPIDA PUSU!",
+        "summary": "Çıkış kapısındaki kıyım: 4 kurtarmaya karşılık 9 düşürme yapan Avcı, 8 dakikada ritüeli hezimete çevirdi.",
+        "full_text": "KAPIDA PUSU! Çıkış kapısındaki kıyım: 4 kurtarmaya karşılık 9 düşürme yapan Avcı, 8 dakikada ritüeli hezimete çevirdi."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_002",
+    "scenario_type": "SWIFT_MASSACRE",
+    "telemetry": {
+      "result": "HUNTER_VICTORY",
+      "duration_seconds": 174,
+      "duration_formatted": "02:54",
+      "escaped_count": 0,
+      "total_runners": 3,
+      "batteries_placed": 0,
+      "total_batteries": 5,
+      "hunter_downs": 3,
+      "runner_revives": 1
+    },
+    "linearized_input": "result: HUNTER_VICTORY | duration: 02:54 | escaped: 0/3 | batteries: 0/5 | downs: 3 | revives: 1",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "SWIFT MASSACRE!",
+        "summary": "Avcı kaçışa fırsat tanımadı: 0/3 kaçanla sadece 0 bataryanın ardından 3 dakikada tüm ekip avlandı.",
+        "full_text": "SWIFT MASSACRE! Avcı kaçışa fırsat tanımadı: 0/3 kaçanla sadece 0 bataryanın ardından 3 dakikada tüm ekip avlandı."
+      },
+      {
+        "ref_id": 2,
+        "title": "HIZLI KATLİAM!",
+        "summary": "3 dakikalık yıldırım avı: Sunağa sadece 0 batarya ulaştı ve kaçan sayısı 0 olarak kaldı.",
+        "full_text": "HIZLI KATLİAM! 3 dakikalık yıldırım avı: Sunağa sadece 0 batarya ulaştı ve kaçan sayısı 0 olarak kaldı."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_015",
+    "scenario_type": "SWIFT_MASSACRE",
+    "telemetry": {
+      "result": "HUNTER_VICTORY",
+      "duration_seconds": 111,
+      "duration_formatted": "01:51",
+      "escaped_count": 0,
+      "total_runners": 3,
+      "batteries_placed": 1,
+      "total_batteries": 5,
+      "hunter_downs": 4,
+      "runner_revives": 1
+    },
+    "linearized_input": "result: HUNTER_VICTORY | duration: 01:51 | escaped: 0/3 | batteries: 1/5 | downs: 4 | revives: 1",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "EARLY EXTINCTION!",
+        "summary": "Avcı kaçışa fırsat tanımadı: 0/3 kaçanla sadece 1 bataryanın ardından 2 dakikada tüm ekip avlandı.",
+        "full_text": "EARLY EXTINCTION! Avcı kaçışa fırsat tanımadı: 0/3 kaçanla sadece 1 bataryanın ardından 2 dakikada tüm ekip avlandı."
+      },
+      {
+        "ref_id": 2,
+        "title": "ERKEN İNFAZ!",
+        "summary": "2 dakikalık yıldırım avı: Sunağa sadece 1 batarya ulaştı ve kaçan sayısı 0 olarak kaldı.",
+        "full_text": "ERKEN İNFAZ! 2 dakikalık yıldırım avı: Sunağa sadece 1 batarya ulaştı ve kaçan sayısı 0 olarak kaldı."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_102",
+    "scenario_type": "TEAM_TRIUMPH_FLAWLESS",
+    "telemetry": {
+      "result": "RUNNER_VICTORY",
+      "duration_seconds": 242,
+      "duration_formatted": "04:02",
+      "escaped_count": 3,
+      "total_runners": 3,
+      "batteries_placed": 5,
+      "total_batteries": 5,
+      "hunter_downs": 1,
+      "runner_revives": 1
+    },
+    "linearized_input": "result: RUNNER_VICTORY | duration: 04:02 | escaped: 3/3 | batteries: 5/5 | downs: 1 | revives: 1",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "MASTERFUL RITUAL!",
+        "summary": "Avcıya geçit yok: 4 dakikada tamamlanan ritüel sonrası 3/3 oyuncu güvenle haritayı terk etti.",
+        "full_text": "MASTERFUL RITUAL! Avcıya geçit yok: 4 dakikada tamamlanan ritüel sonrası 3/3 oyuncu güvenle haritayı terk etti."
+      },
+      {
+        "ref_id": 2,
+        "title": "KUSURSUZ RİTÜEL!",
+        "summary": "Kaçanların taktik zaferi: 5 batarya tamamlandı, 4 dakikalık fırtınada 3 kurban da özgürlüğe kavuştu.",
+        "full_text": "KUSURSUZ RİTÜEL! Kaçanların taktik zaferi: 5 batarya tamamlandı, 4 dakikalık fırtınada 3 kurban da özgürlüğe kavuştu."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_057",
+    "scenario_type": "RITUAL_COMPLETED_BUT_AMBUSHED",
+    "telemetry": {
+      "result": "HUNTER_VICTORY",
+      "duration_seconds": 387,
+      "duration_formatted": "06:27",
+      "escaped_count": 0,
+      "total_runners": 3,
+      "batteries_placed": 5,
+      "total_batteries": 5,
+      "hunter_downs": 6,
+      "runner_revives": 6
+    },
+    "linearized_input": "result: HUNTER_VICTORY | duration: 06:27 | escaped: 0/3 | batteries: 5/5 | downs: 6 | revives: 6",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "RITUAL SHATTERED!",
+        "summary": "5 batarya tamamlandı ancak çıkış kapısında pusuya düşen 3 kaçandan hiçbiri 6 dakikalık savaşta sağ çıkamadı.",
+        "full_text": "RITUAL SHATTERED! 5 batarya tamamlandı ancak çıkış kapısında pusuya düşen 3 kaçandan hiçbiri 6 dakikalık savaşta sağ çıkamadı."
+      },
+      {
+        "ref_id": 2,
+        "title": "KIRILAN RİTÜEL!",
+        "summary": "Çıkış kapısındaki kıyım: 6 kurtarmaya karşılık 6 düşürme yapan Avcı, 6 dakikada ritüeli hezimete çevirdi.",
+        "full_text": "KIRILAN RİTÜEL! Çıkış kapısındaki kıyım: 6 kurtarmaya karşılık 6 düşürme yapan Avcı, 6 dakikada ritüeli hezimete çevirdi."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_012",
+    "scenario_type": "SWIFT_MASSACRE",
+    "telemetry": {
+      "result": "HUNTER_VICTORY",
+      "duration_seconds": 114,
+      "duration_formatted": "01:54",
+      "escaped_count": 0,
+      "total_runners": 3,
+      "batteries_placed": 0,
+      "total_batteries": 5,
+      "hunter_downs": 4,
+      "runner_revives": 0
+    },
+    "linearized_input": "result: HUNTER_VICTORY | duration: 01:54 | escaped: 0/3 | batteries: 0/5 | downs: 4 | revives: 0",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "NO ESCAPE!",
+        "summary": "Avcı kaçışa fırsat tanımadı: 0/3 kaçanla sadece 0 bataryanın ardından 2 dakikada tüm ekip avlandı.",
+        "full_text": "NO ESCAPE! Avcı kaçışa fırsat tanımadı: 0/3 kaçanla sadece 0 bataryanın ardından 2 dakikada tüm ekip avlandı."
+      },
+      {
+        "ref_id": 2,
+        "title": "KAÇIŞ YOK!",
+        "summary": "Kaçanlar organize olamadı; 4 av hamlesiyle 2 dakika içinde avcının ezici zaferi ilan edildi.",
+        "full_text": "KAÇIŞ YOK! Kaçanlar organize olamadı; 4 av hamlesiyle 2 dakika içinde avcının ezici zaferi ilan edildi."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_079",
+    "scenario_type": "ATTRITION_HUNT",
+    "telemetry": {
+      "result": "HUNTER_VICTORY",
+      "duration_seconds": 612,
+      "duration_formatted": "10:12",
+      "escaped_count": 0,
+      "total_runners": 3,
+      "batteries_placed": 2,
+      "total_batteries": 5,
+      "hunter_downs": 7,
+      "runner_revives": 6
+    },
+    "linearized_input": "result: HUNTER_VICTORY | duration: 10:12 | escaped: 0/3 | batteries: 2/5 | downs: 7 | revives: 6",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "RELENTLESS HUNT!",
+        "summary": "Kaçanlar 6 kez birbirini kurtardı fakat 10 dakika sonunda Avcı 2 bataryada kalan ekibi tüketti.",
+        "full_text": "RELENTLESS HUNT! Kaçanlar 6 kez birbirini kurtardı fakat 10 dakika sonunda Avcı 2 bataryada kalan ekibi tüketti."
+      },
+      {
+        "ref_id": 2,
+        "title": "AMANSIZ TAKİP!",
+        "summary": "10 dakikalık yıpratma savaşında 6 canlandırma yapıldı ama 0 kaçanla avcının mutlak üstünlüğü perçinlendi.",
+        "full_text": "AMANSIZ TAKİP! 10 dakikalık yıpratma savaşında 6 canlandırma yapıldı ama 0 kaçanla avcının mutlak üstünlüğü perçinlendi."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_135",
+    "scenario_type": "NARROW_ESCAPE_HIGH_CASUALTY",
+    "telemetry": {
+      "result": "RUNNER_VICTORY",
+      "duration_seconds": 442,
+      "duration_formatted": "07:22",
+      "escaped_count": 2,
+      "total_runners": 3,
+      "batteries_placed": 5,
+      "total_batteries": 5,
+      "hunter_downs": 7,
+      "runner_revives": 2
+    },
+    "linearized_input": "result: RUNNER_VICTORY | duration: 07:22 | escaped: 2/3 | batteries: 5/5 | downs: 7 | revives: 2",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "NARROW VICTORY!",
+        "summary": "5 batarya devreye girdi; 2 kurtarma ile direnen kaçanlar 7 dakika sonunda 2 kişiyle kaçışı başardı.",
+        "full_text": "NARROW VICTORY! 5 batarya devreye girdi; 2 kurtarma ile direnen kaçanlar 7 dakika sonunda 2 kişiyle kaçışı başardı."
+      },
+      {
+        "ref_id": 2,
+        "title": "KIL PAYI ZAFER!",
+        "summary": "Avcının 7 darbesine direnen ekipte 2 canlandırma yapıldı; 7 dakika sonunda 2 kişi sağ çıktı.",
+        "full_text": "KIL PAYI ZAFER! Avcının 7 darbesine direnen ekipte 2 canlandırma yapıldı; 7 dakika sonunda 2 kişi sağ çıktı."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_168",
+    "scenario_type": "LAST_RUNNER_HEROICS",
+    "telemetry": {
+      "result": "RUNNER_VICTORY",
+      "duration_seconds": 583,
+      "duration_formatted": "09:43",
+      "escaped_count": 1,
+      "total_runners": 3,
+      "batteries_placed": 5,
+      "total_batteries": 5,
+      "hunter_downs": 5,
+      "runner_revives": 5
+    },
+    "linearized_input": "result: RUNNER_VICTORY | duration: 09:43 | escaped: 1/3 | batteries: 5/5 | downs: 5 | revives: 5",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "LONE SURVIVOR!",
+        "summary": "Tek kişilik mucize: 5 düşürmeye rağmen pes etmeyen son kurban, 10 dakikada kapıdan tek başına çıktı.",
+        "full_text": "LONE SURVIVOR! Tek kişilik mucize: 5 düşürmeye rağmen pes etmeyen son kurban, 10 dakikada kapıdan tek başına çıktı."
+      },
+      {
+        "ref_id": 2,
+        "title": "SON KURTULAN!",
+        "summary": "Tek bir kurtulan (1/3); 10 dakikalık ölüm kalım savaşında 5 bataryayı mühürleyip kurtuldu.",
+        "full_text": "SON KURTULAN! Tek bir kurtulan (1/3); 10 dakikalık ölüm kalım savaşında 5 bataryayı mühürleyip kurtuldu."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_152",
+    "scenario_type": "LAST_RUNNER_HEROICS",
+    "telemetry": {
+      "result": "RUNNER_VICTORY",
+      "duration_seconds": 426,
+      "duration_formatted": "07:06",
+      "escaped_count": 1,
+      "total_runners": 3,
+      "batteries_placed": 5,
+      "total_batteries": 5,
+      "hunter_downs": 5,
+      "runner_revives": 2
+    },
+    "linearized_input": "result: RUNNER_VICTORY | duration: 07:06 | escaped: 1/3 | batteries: 5/5 | downs: 5 | revives: 2",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "THE SOLE ESCAPE!",
+        "summary": "İki arkadaşı düşen son kaçan, 5. bataryayı takarak 7 dakikalık gerilimin ardından tek başına kurtuldu.",
+        "full_text": "THE SOLE ESCAPE! İki arkadaşı düşen son kaçan, 5. bataryayı takarak 7 dakikalık gerilimin ardından tek başına kurtuldu."
+      },
+      {
+        "ref_id": 2,
+        "title": "TEK BAŞINA ZAFER!",
+        "summary": "Tek bir kurtulan (1/3); 7 dakikalık ölüm kalım savaşında 5 bataryayı mühürleyip kurtuldu.",
+        "full_text": "TEK BAŞINA ZAFER! Tek bir kurtulan (1/3); 7 dakikalık ölüm kalım savaşında 5 bataryayı mühürleyip kurtuldu."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_073",
+    "scenario_type": "ATTRITION_HUNT",
+    "telemetry": {
+      "result": "HUNTER_VICTORY",
+      "duration_seconds": 576,
+      "duration_formatted": "09:36",
+      "escaped_count": 0,
+      "total_runners": 3,
+      "batteries_placed": 2,
+      "total_batteries": 5,
+      "hunter_downs": 8,
+      "runner_revives": 6
+    },
+    "linearized_input": "result: HUNTER_VICTORY | duration: 09:36 | escaped: 0/3 | batteries: 2/5 | downs: 8 | revives: 6",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "BITTER DEFEAT!",
+        "summary": "10 dakikalık dişe diş mücadelede 2 batarya yerleştirildi ancak 8 düşürme sonrası direniş çöktü.",
+        "full_text": "BITTER DEFEAT! 10 dakikalık dişe diş mücadelede 2 batarya yerleştirildi ancak 8 düşürme sonrası direniş çöktü."
+      },
+      {
+        "ref_id": 2,
+        "title": "ACI BOZGUN!",
+        "summary": "Kaçanların 2 bataryalık gayreti yetmedi; 10 dakikalık gerilimde avcı adım adım zafere yürüdü.",
+        "full_text": "ACI BOZGUN! Kaçanların 2 bataryalık gayreti yetmedi; 10 dakikalık gerilimde avcı adım adım zafere yürüdü."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_029",
+    "scenario_type": "SWIFT_MASSACRE",
+    "telemetry": {
+      "result": "HUNTER_VICTORY",
+      "duration_seconds": 145,
+      "duration_formatted": "02:25",
+      "escaped_count": 0,
+      "total_runners": 3,
+      "batteries_placed": 0,
+      "total_batteries": 5,
+      "hunter_downs": 4,
+      "runner_revives": 1
+    },
+    "linearized_input": "result: HUNTER_VICTORY | duration: 02:25 | escaped: 0/3 | batteries: 0/5 | downs: 4 | revives: 1",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "NO ESCAPE!",
+        "summary": "Daha ilk bataryada av başladı; 2 dakikalık baskında 3 kurbanın tamamı saf dışı kaldı.",
+        "full_text": "NO ESCAPE! Daha ilk bataryada av başladı; 2 dakikalık baskında 3 kurbanın tamamı saf dışı kaldı."
+      },
+      {
+        "ref_id": 2,
+        "title": "KAÇIŞ YOK!",
+        "summary": "2 dakikalık yıldırım avı: Sunağa sadece 0 batarya ulaştı ve kaçan sayısı 0 olarak kaldı.",
+        "full_text": "KAÇIŞ YOK! 2 dakikalık yıldırım avı: Sunağa sadece 0 batarya ulaştı ve kaçan sayısı 0 olarak kaldı."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_111",
+    "scenario_type": "TEAM_TRIUMPH_FLAWLESS",
+    "telemetry": {
+      "result": "RUNNER_VICTORY",
+      "duration_seconds": 229,
+      "duration_formatted": "03:49",
+      "escaped_count": 3,
+      "total_runners": 3,
+      "batteries_placed": 5,
+      "total_batteries": 5,
+      "hunter_downs": 0,
+      "runner_revives": 2
+    },
+    "linearized_input": "result: RUNNER_VICTORY | duration: 03:49 | escaped: 3/3 | batteries: 5/5 | downs: 0 | revives: 2",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "TOTAL TRIUMPH!",
+        "summary": "Hızlı ve organize kaçış; sadece 0 düşürme yaşayan ekip, 4 dakikada 5 bataryayla zafere ulaştı.",
+        "full_text": "TOTAL TRIUMPH! Hızlı ve organize kaçış; sadece 0 düşürme yaşayan ekip, 4 dakikada 5 bataryayla zafere ulaştı."
+      },
+      {
+        "ref_id": 2,
+        "title": "MUTLAK ZAFER!",
+        "summary": "4 dakikada 5 batarya kuruldu ve 3 kaçanın tamamı avcıyı geride bırakarak zaferi kucakladı.",
+        "full_text": "MUTLAK ZAFER! 4 dakikada 5 batarya kuruldu ve 3 kaçanın tamamı avcıyı geride bırakarak zaferi kucakladı."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_089",
+    "scenario_type": "ATTRITION_HUNT",
+    "telemetry": {
+      "result": "HUNTER_VICTORY",
+      "duration_seconds": 466,
+      "duration_formatted": "07:46",
+      "escaped_count": 0,
+      "total_runners": 3,
+      "batteries_placed": 2,
+      "total_batteries": 5,
+      "hunter_downs": 7,
+      "runner_revives": 6
+    },
+    "linearized_input": "result: HUNTER_VICTORY | duration: 07:46 | escaped: 0/3 | batteries: 2/5 | downs: 7 | revives: 6",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "BLOODY RESISTANCE!",
+        "summary": "8 dakikalık dişe diş mücadelede 2 batarya yerleştirildi ancak 7 düşürme sonrası direniş çöktü.",
+        "full_text": "BLOODY RESISTANCE! 8 dakikalık dişe diş mücadelede 2 batarya yerleştirildi ancak 7 düşürme sonrası direniş çöktü."
+      },
+      {
+        "ref_id": 2,
+        "title": "KANLI DİRENİŞ!",
+        "summary": "8 dakikalık yıpratma savaşında 6 canlandırma yapıldı ama 0 kaçanla avcının mutlak üstünlüğü perçinlendi.",
+        "full_text": "KANLI DİRENİŞ! 8 dakikalık yıpratma savaşında 6 canlandırma yapıldı ama 0 kaçanla avcının mutlak üstünlüğü perçinlendi."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_030",
+    "scenario_type": "SWIFT_MASSACRE",
+    "telemetry": {
+      "result": "HUNTER_VICTORY",
+      "duration_seconds": 172,
+      "duration_formatted": "02:52",
+      "escaped_count": 0,
+      "total_runners": 3,
+      "batteries_placed": 1,
+      "total_batteries": 5,
+      "hunter_downs": 3,
+      "runner_revives": 1
+    },
+    "linearized_input": "result: HUNTER_VICTORY | duration: 02:52 | escaped: 0/3 | batteries: 1/5 | downs: 3 | revives: 1",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "BRUTAL SLAUGHTER!",
+        "summary": "Avcı kaçışa fırsat tanımadı: 0/3 kaçanla sadece 1 bataryanın ardından 3 dakikada tüm ekip avlandı.",
+        "full_text": "BRUTAL SLAUGHTER! Avcı kaçışa fırsat tanımadı: 0/3 kaçanla sadece 1 bataryanın ardından 3 dakikada tüm ekip avlandı."
+      },
+      {
+        "ref_id": 2,
+        "title": "ACIMASIZ AV!",
+        "summary": "3 dakikalık yıldırım avı: Sunağa sadece 1 batarya ulaştı ve kaçan sayısı 0 olarak kaldı.",
+        "full_text": "ACIMASIZ AV! 3 dakikalık yıldırım avı: Sunağa sadece 1 batarya ulaştı ve kaçan sayısı 0 olarak kaldı."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_132",
+    "scenario_type": "NARROW_ESCAPE_HIGH_CASUALTY",
+    "telemetry": {
+      "result": "RUNNER_VICTORY",
+      "duration_seconds": 568,
+      "duration_formatted": "09:28",
+      "escaped_count": 2,
+      "total_runners": 3,
+      "batteries_placed": 5,
+      "total_batteries": 5,
+      "hunter_downs": 4,
+      "runner_revives": 5
+    },
+    "linearized_input": "result: RUNNER_VICTORY | duration: 09:28 | escaped: 2/3 | batteries: 5/5 | downs: 4 | revives: 5",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "BLOOD AT THE GATE!",
+        "summary": "5 batarya devreye girdi; 5 kurtarma ile direnen kaçanlar 9 dakika sonunda 2 kişiyle kaçışı başardı.",
+        "full_text": "BLOOD AT THE GATE! 5 batarya devreye girdi; 5 kurtarma ile direnen kaçanlar 9 dakika sonunda 2 kişiyle kaçışı başardı."
+      },
+      {
+        "ref_id": 2,
+        "title": "KAPIDAKİ BEDEL!",
+        "summary": "Avcının 4 darbesine direnen ekipte 5 canlandırma yapıldı; 9 dakika sonunda 2 kişi sağ çıktı.",
+        "full_text": "KAPIDAKİ BEDEL! Avcının 4 darbesine direnen ekipte 5 canlandırma yapıldı; 9 dakika sonunda 2 kişi sağ çıktı."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_195",
+    "scenario_type": "EARLY_COLLAPSE",
+    "telemetry": {
+      "result": "HUNTER_VICTORY",
+      "duration_seconds": 187,
+      "duration_formatted": "03:07",
+      "escaped_count": 0,
+      "total_runners": 3,
+      "batteries_placed": 2,
+      "total_batteries": 5,
+      "hunter_downs": 5,
+      "runner_revives": 0
+    },
+    "linearized_input": "result: HUNTER_VICTORY | duration: 03:07 | escaped: 0/3 | batteries: 2/5 | downs: 5 | revives: 0",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "DARK AMBUSH!",
+        "summary": "Organizasyon eksikliği felaket getirdi: 3 dakikada 0 kaçanla sadece 2 batarya taşınabildi.",
+        "full_text": "DARK AMBUSH! Organizasyon eksikliği felaket getirdi: 3 dakikada 0 kaçanla sadece 2 batarya taşınabildi."
+      },
+      {
+        "ref_id": 2,
+        "title": "KARANLIK BASKIN!",
+        "summary": "3 dakikalık kısa serüven: 2 batarya tamamlanabildi ve tüm kaçanlar (0/3) elendi.",
+        "full_text": "KARANLIK BASKIN! 3 dakikalık kısa serüven: 2 batarya tamamlanabildi ve tüm kaçanlar (0/3) elendi."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_171",
+    "scenario_type": "LAST_RUNNER_HEROICS",
+    "telemetry": {
+      "result": "RUNNER_VICTORY",
+      "duration_seconds": 547,
+      "duration_formatted": "09:07",
+      "escaped_count": 1,
+      "total_runners": 3,
+      "batteries_placed": 5,
+      "total_batteries": 5,
+      "hunter_downs": 5,
+      "runner_revives": 5
+    },
+    "linearized_input": "result: RUNNER_VICTORY | duration: 09:07 | escaped: 1/3 | batteries: 5/5 | downs: 5 | revives: 5",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "MIRACLE AT EXIT!",
+        "summary": "Takım arkadaşları elense de son kaçan 9 dakikada 5 bataryayı tamamlayıp avcıyı atlatmayı bildi.",
+        "full_text": "MIRACLE AT EXIT! Takım arkadaşları elense de son kaçan 9 dakikada 5 bataryayı tamamlayıp avcıyı atlatmayı bildi."
+      },
+      {
+        "ref_id": 2,
+        "title": "MUCİZEVİ KURTULUŞ!",
+        "summary": "Büyük drama; 5 canlandırma yetmedi ama son hayatta kalan 9 dakikada ritüeli bitirip kaçtı.",
+        "full_text": "MUCİZEVİ KURTULUŞ! Büyük drama; 5 canlandırma yetmedi ama son hayatta kalan 9 dakikada ritüeli bitirip kaçtı."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_107",
+    "scenario_type": "TEAM_TRIUMPH_FLAWLESS",
+    "telemetry": {
+      "result": "RUNNER_VICTORY",
+      "duration_seconds": 305,
+      "duration_formatted": "05:05",
+      "escaped_count": 3,
+      "total_runners": 3,
+      "batteries_placed": 5,
+      "total_batteries": 5,
+      "hunter_downs": 0,
+      "runner_revives": 0
+    },
+    "linearized_input": "result: RUNNER_VICTORY | duration: 05:05 | escaped: 3/3 | batteries: 5/5 | downs: 0 | revives: 0",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "PERFECT RUN!",
+        "summary": "Kusursuz ekip çalışması: 5 bataryayı 5 dakikada tamamlayan 3 kaçan da tek fire vermeden kurtuldu.",
+        "full_text": "PERFECT RUN! Kusursuz ekip çalışması: 5 bataryayı 5 dakikada tamamlayan 3 kaçan da tek fire vermeden kurtuldu."
+      },
+      {
+        "ref_id": 2,
+        "title": "TAM KADRO KURTULUŞ!",
+        "summary": "Ritüel hızla mühürlendi; 0 darbeye karşın 3 oyuncu 5 dakikada eksiksiz kaçmayı başardı.",
+        "full_text": "TAM KADRO KURTULUŞ! Ritüel hızla mühürlendi; 0 darbeye karşın 3 oyuncu 5 dakikada eksiksiz kaçmayı başardı."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_170",
+    "scenario_type": "LAST_RUNNER_HEROICS",
+    "telemetry": {
+      "result": "RUNNER_VICTORY",
+      "duration_seconds": 570,
+      "duration_formatted": "09:30",
+      "escaped_count": 1,
+      "total_runners": 3,
+      "batteries_placed": 5,
+      "total_batteries": 5,
+      "hunter_downs": 6,
+      "runner_revives": 5
+    },
+    "linearized_input": "result: RUNNER_VICTORY | duration: 09:30 | escaped: 1/3 | batteries: 5/5 | downs: 6 | revives: 5",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "LONE SURVIVOR!",
+        "summary": "Takım arkadaşları elense de son kaçan 10 dakikada 5 bataryayı tamamlayıp avcıyı atlatmayı bildi.",
+        "full_text": "LONE SURVIVOR! Takım arkadaşları elense de son kaçan 10 dakikada 5 bataryayı tamamlayıp avcıyı atlatmayı bildi."
+      },
+      {
+        "ref_id": 2,
+        "title": "SON KURTULAN!",
+        "summary": "Tek bir kurtulan (1/3); 10 dakikalık ölüm kalım savaşında 5 bataryayı mühürleyip kurtuldu.",
+        "full_text": "SON KURTULAN! Tek bir kurtulan (1/3); 10 dakikalık ölüm kalım savaşında 5 bataryayı mühürleyip kurtuldu."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_156",
+    "scenario_type": "LAST_RUNNER_HEROICS",
+    "telemetry": {
+      "result": "RUNNER_VICTORY",
+      "duration_seconds": 503,
+      "duration_formatted": "08:23",
+      "escaped_count": 1,
+      "total_runners": 3,
+      "batteries_placed": 5,
+      "total_batteries": 5,
+      "hunter_downs": 6,
+      "runner_revives": 3
+    },
+    "linearized_input": "result: RUNNER_VICTORY | duration: 08:23 | escaped: 1/3 | batteries: 5/5 | downs: 6 | revives: 3",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "THE SOLE ESCAPE!",
+        "summary": "Takım arkadaşları elense de son kaçan 8 dakikada 5 bataryayı tamamlayıp avcıyı atlatmayı bildi.",
+        "full_text": "THE SOLE ESCAPE! Takım arkadaşları elense de son kaçan 8 dakikada 5 bataryayı tamamlayıp avcıyı atlatmayı bildi."
+      },
+      {
+        "ref_id": 2,
+        "title": "TEK BAŞINA ZAFER!",
+        "summary": "Büyük drama; 3 canlandırma yetmedi ama son hayatta kalan 8 dakikada ritüeli bitirip kaçtı.",
+        "full_text": "TEK BAŞINA ZAFER! Büyük drama; 3 canlandırma yetmedi ama son hayatta kalan 8 dakikada ritüeli bitirip kaçtı."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_125",
+    "scenario_type": "NARROW_ESCAPE_HIGH_CASUALTY",
+    "telemetry": {
+      "result": "RUNNER_VICTORY",
+      "duration_seconds": 510,
+      "duration_formatted": "08:30",
+      "escaped_count": 2,
+      "total_runners": 3,
+      "batteries_placed": 5,
+      "total_batteries": 5,
+      "hunter_downs": 7,
+      "runner_revives": 2
+    },
+    "linearized_input": "result: RUNNER_VICTORY | duration: 08:30 | escaped: 2/3 | batteries: 5/5 | downs: 7 | revives: 2",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "NARROW VICTORY!",
+        "summary": "Ağır kayıplarla gelen zafer: 7 düşürme ve 1 kurbanın ardından 2 kaçan 8 dakikada kapıdan süzüldü.",
+        "full_text": "NARROW VICTORY! Ağır kayıplarla gelen zafer: 7 düşürme ve 1 kurbanın ardından 2 kaçan 8 dakikada kapıdan süzüldü."
+      },
+      {
+        "ref_id": 2,
+        "title": "KIL PAYI ZAFER!",
+        "summary": "Kapıda verilen cana rağmen 5 batarya tamamlandı; 8 dakikalık cehennemden 2 kaçan sıyrıldı.",
+        "full_text": "KIL PAYI ZAFER! Kapıda verilen cana rağmen 5 batarya tamamlandı; 8 dakikalık cehennemden 2 kaçan sıyrıldı."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_109",
+    "scenario_type": "TEAM_TRIUMPH_FLAWLESS",
+    "telemetry": {
+      "result": "RUNNER_VICTORY",
+      "duration_seconds": 268,
+      "duration_formatted": "04:28",
+      "escaped_count": 3,
+      "total_runners": 3,
+      "batteries_placed": 5,
+      "total_batteries": 5,
+      "hunter_downs": 2,
+      "runner_revives": 2
+    },
+    "linearized_input": "result: RUNNER_VICTORY | duration: 04:28 | escaped: 3/3 | batteries: 5/5 | downs: 2 | revives: 2",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "PERFECT RUN!",
+        "summary": "Avcıya geçit yok: 4 dakikada tamamlanan ritüel sonrası 3/3 oyuncu güvenle haritayı terk etti.",
+        "full_text": "PERFECT RUN! Avcıya geçit yok: 4 dakikada tamamlanan ritüel sonrası 3/3 oyuncu güvenle haritayı terk etti."
+      },
+      {
+        "ref_id": 2,
+        "title": "TAM KADRO KURTULUŞ!",
+        "summary": "Kaçanların taktik zaferi: 5 batarya tamamlandı, 4 dakikalık fırtınada 3 kurban da özgürlüğe kavuştu.",
+        "full_text": "TAM KADRO KURTULUŞ! Kaçanların taktik zaferi: 5 batarya tamamlandı, 4 dakikalık fırtınada 3 kurban da özgürlüğe kavuştu."
+      }
+    ]
+  },
+  {
+    "match_id": "ECHO_114",
+    "scenario_type": "TEAM_TRIUMPH_FLAWLESS",
+    "telemetry": {
+      "result": "RUNNER_VICTORY",
+      "duration_seconds": 257,
+      "duration_formatted": "04:17",
+      "escaped_count": 3,
+      "total_runners": 3,
+      "batteries_placed": 5,
+      "total_batteries": 5,
+      "hunter_downs": 2,
+      "runner_revives": 2
+    },
+    "linearized_input": "result: RUNNER_VICTORY | duration: 04:17 | escaped: 3/3 | batteries: 5/5 | downs: 2 | revives: 2",
+    "references": [
+      {
+        "ref_id": 1,
+        "title": "MASTERFUL RITUAL!",
+        "summary": "Avcıya geçit yok: 4 dakikada tamamlanan ritüel sonrası 3/3 oyuncu güvenle haritayı terk etti.",
+        "full_text": "MASTERFUL RITUAL! Avcıya geçit yok: 4 dakikada tamamlanan ritüel sonrası 3/3 oyuncu güvenle haritayı terk etti."
+      },
+      {
+        "ref_id": 2,
+        "title": "KUSURSUZ RİTÜEL!",
+        "summary": "4 dakikada 5 batarya kuruldu ve 3 kaçanın tamamı avcıyı geride bırakarak zaferi kucakladı.",
+        "full_text": "KUSURSUZ RİTÜEL! 4 dakikada 5 batarya kuruldu ve 3 kaçanın tamamı avcıyı geride bırakarak zaferi kucakladı."
+      }
+    ]
+  }
+]

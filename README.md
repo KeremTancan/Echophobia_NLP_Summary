@@ -1,153 +1,159 @@
-# 🎮 ECHOPHOBIA: Oyun Telemetrisinden Dinamik Başlık ve Mikro Özet Üretimi
+# ECHOPHOBIA: Oyun Telemetrisi ve Bağlamından Dinamik Başlık ve Mikro Özet Üretimi
 
-> **Doğal Dil İşleme (NLP) Dersi Projesi**  
-> **Görev:** Veriden Metne Koşullu Üretim (*Data-to-Text / Conditional Natural Language Generation*)
-
----
-
-## 📌 1. Projenin Amacı ve Problem Tanımı
-
-Çok oyunculu asimetrik korku oyunu **Echophobia**'da (1 Avcı ve 3 Kaçan oyuncu), karşılaşma bittiğinde oyuncuların lobiye dönüşü için yalnızca **10 saniyelik** kısıtlı bir süre bulunmaktadır.
-
-* **Mevcut Durum / Problem:** Oyun sonu ekranlarında yalnızca *"HUNTER DOMINATED"* veya *"RUNNERS ESCAPED"* gibi tekdüze, tekrarlayan başlıklar ve kuru istatistik tabloları gösterilmektedir. 10 saniyelik sürede uzun paragrafların okunması mümkün değildir.
-* **Projenin Çözümü:** Maç sonu telemetri tablosundan beslenen bir **Doğal Dil İşleme (Data-to-Text)** sistemi kurularak:
-  1. Karşılaşmanın dramatik niteliğini özetleyen **2–3 sözcüklük dinamik başlıklar** (*"SWIFT MASSACRE!"*, *"RITUAL SHATTERED!"*, *"FLAWLESS ESCAPE!"* vb.),
-  2. 10 saniyede rahatça okunabilen ve sayısal verilerle çelişmeyen **1–2 tümcelik kompakt mikro özetler** üretilmektedir.
+> **Doğal Dil İşleme (NLP) Dersi Dönem Projesi**  
+> **Öğrenci:** Kerem Tancan (222923103) · Afyon Kocatepe Üniversitesi Bilgisayar Mühendisliği  
+> **Görev:** Veriden Metne Koşullu Üretim (*Data-to-Text / Conditional NLG*)  
+> **Sonuç Raporu (TÜBİTAK 2209-A Formatı):** [reports/Echophobia_NLP_TUBITAK_2209A_Sonuc_Raporu.pdf](reports/Echophobia_NLP_TUBITAK_2209A_Sonuc_Raporu.pdf)
 
 ---
 
-## 📊 2. Veri Kümesi (Telemetry Dataset)
+## 1. Problem Tanımı ve Amaç
 
-Oyun motoru dinamiklerine ve senaryo çeşitliliğine uygun olarak **200 adet yapılandırılmış maç sonu telemetri kaydı** ve her biri için **2 farklı insan referans metni** oluşturulmuştur:
+Çok oyunculu asimetrik korku oyunu **Echophobia**'da (1 Avcı vs. 3 Kaçan), karşılaşma bittiğinde oyuncuların lobiye dönüşü için yalnızca **10 saniyelik** (*"Returning to Lobby in 10s..."*) kısıtlı bir süre vardır. Mevcut sürümde her karşılaşma sonunda yalnızca `"HUNTER DOMINATED!"` gibi sabit şablon başlıkları gösterilmektedir.
 
-* **Eğitim (Train):** 140 senaryo (%70)
-* **Doğrulama (Validation):** 30 senaryo (%15)
-* **Test:** 30 senaryo (%15)
+Bu projede yapılandırılmış maç sonu telemetri verilerinden (sonuç, süre, kaçan oranı, batarya sayısı, düşürme ve kurtarma sayıları) beslenerek:
+1. Maçın dramatik niteliğini yansıtan **2–4 sözcüklük dinamik başlıklar** (*"SWIFT MASSACRE!"*, *"SLAUGHTER AT THE ALTAR!"*, *"LONE SURVIVOR!"*),
+2. 10 saniyelik ekranda rahatça okunabilen (**&le;20 sözcük**), sayısal gerçeklerle çelişmeyen **Türkçe mikro maç özetleri** ve oyun başı **değişken rol başlangıç metinleri**
 
-### Girdi Telemetrisi Örneği (Linearized Format):
+üreten üç farklı yaklaşım aynı değerlendirme protokolü üzerinde karşılaştırılmıştır.
+
+---
+
+## 2. Veri Kümesi ve Ön İşleme
+
+* **Paralel Telemetri Derlemi (`data/raw/telemetry_scenarios_200.json`):** 8 dengeli maç arketipinden 25'er adet olmak üzere **200 senaryo** ve her senaryo için 2 farklı insan referansı (**400 paralel çift**).
+* **Katmanlı Ayrım (`data/processed/`):** Veri sızıntısını önlemek için `match_id` çakışmasız **136 Eğitim (`train.json`) / 32 Doğrulama (`val.json`) / 32 Test (`test.json`)** (her sınıftan 17 / 4 / 4).
+* **Ek Sınama Kümeleri:**
+  * `ood_stress_test.json`: 12 dağılım dışı (*Out-of-Distribution*) uç senaryo (45 sn av, 15 dk maraton, 14 düşürme, eşik sınırları).
+  * `minimal_pairs_test.json`: Tek bir telemetri alanının değiştirildiği 6 hedefli sınama çifti (*Targeted Minimal Pairs*).
+  * `role_intros.json`: 6 oyun başı Avcı / Kaçan başlangıç brifingi.
+* **Unicode NFC & Türkçe Normalleştirme (`src/text_utils.py`):** Standart Python `.lower()` çağrısının Türkçe `İ` harfinde oluşturduğu `i + U+0307` ayrışmasını ve OOV hatalarını engelleyen NFC + Türkçe harf dönüşümü.
+
+### Doğrusallaştırılmış Girdi / Hedef Biçimi:
 ```text
-result: HUNTER_VICTORY | duration: 01:55 | minutes: 2 | escaped: 0/3 | batteries: 0/5 | downs: 3 | revives: 0
+Girdi : özetle: sonuç: AVCI_ZAFERİ | süre: 02:14 | dakika: 2 | kaçan: 0/3 | batarya: 1/5 | düşürme: 3 | kurtarma: 1
+Hedef : BAŞLIK: SWIFT MASSACRE! | ÖZET: Yıldırım gibi biten avda Avcı 2 dakikada 3 düşürme yaparak 1 bataryada kalan kurbanları sildi.
 ```
 
-### Senaryo Tipleri:
-1. `SWIFT_MASSACRE`: Çok kısa süren (< 3 dk) ezici avcı zaferleri.
-2. `RITUAL_COMPLETED_BUT_AMBUSHED`: 5 batarya takılmasına rağmen çıkış kapısında yaşanan kıyımlar.
-3. `ATTRITION_HUNT`: Uzun süren (7-11 dk) yıpratma ve tükeniş savaşları.
-4. `TEAM_TRIUMPH_FLAWLESS`: Tek fire vermeden, hızlı ve organize kaçışlar.
-5. `NARROW_ESCAPE_HIGH_CASUALTY`: Ağır kayıplarla kıl payı kazanılan kaçan galibiyetleri.
-6. `LAST_RUNNER_HEROICS`: Son hayatta kalanın tek başına maçı çevirdiği zaferler.
-7. `EARLY_COLLAPSE`: Erken dağılan kaçan ekipleri.
+---
+
+## 3. Karşılaştırılan Modeller
+
+1. **Kural Tabanlı Başlangıç Yöntemi (`src/baseline/rule_based_generator.py`):** 8 dallı deterministik eşik kurallı slot-filler + rol başlangıç üreticisi.
+2. **Sıfırdan Eğitilmiş Sinir Ağı (`src/models/train_seq2seq.py`):** PyTorch Çift Yönlü GRU Kodlayıcı + Bahdanau Dikkat Mekanizması + GRU Kod Çözücü (**2.14M parametre**, yalnızca eğitim verisinden öğrenilmiş 159/494 kelime sözlüğü).
+3. **İnce Ayarlı Çok Dilli Transformer (`src/models/train_mt5.py`):** `google/mt5-small` (**300M parametre**, SentencePiece Unigram 250k alt-sözcük sözlüğü), RTX 3060 GPU üzerinde `bfloat16` + `Adafactor` + aktivasyon kontrol noktalaması ile 25 dönem ince ayar.
 
 ---
 
-## 🔬 3. Yöntemler ve Karşılaştırma
+## 4. Deneysel Sonuçlar
 
-Ders kapsamında iki farklı yöntem aynı test kümesi (30 senaryo) üzerinde karşılaştırılmıştır:
+### 4.1. Ana Test Kümesi (N = 32)
+| Değerlendirme Ölçütü | Kural Tabanlı (Baseline) | BiGRU Seq2Seq+Attn | mT5-small (Beam=4) |
+| :--- | :---: | :---: | :---: |
+| **BLEU (`sacrebleu`)** | 21.33 | **27.04** | 19.28 |
+| **ROUGE-1 F1** | 0.4119 | **0.4349** | 0.3337 |
+| **ROUGE-L F1** | 0.3530 | **0.4023** | 0.3103 |
+| **Distinct-1 (Sözcük Çeşitliliği)** | 0.1650 | **0.4000** | 0.2646 |
+| **Distinct-2 (2-gram Çeşitliliği)** | 0.2842 | **0.6390** | 0.4018 |
+| **Benzersiz Başlık Sayısı (32 maç)** | 8 | **23** | 11 |
+| **Sayısal Sadakat (Faithfulness)** | **%100.0** | %78.1 | %68.8 |
+| **Sayısal Halüsinasyon Oranı** | **%0.0** | %21.9 | %31.2 |
+| **Ort. Atlanan Bilgi (0–4 arası)** | **0.25 (%6.2)** | 0.94 (%23.4) | 1.12 (%28.1) |
+| **3-gram Tekrar Hatası** | **0** | 1 | **0** |
+| **Uzunluk İhlali (>20 sözcük)** | 0 / 32 | 0 / 32 | 0 / 32 |
+| **Ort. Çıkarım Süresi (ms/maç)** | 0.0 ms | 22.9 ms | 555.5 ms |
 
-1. **Başlangıç Yöntemi (Baseline - Kural Tabanlı):**
-   * Sayısal eşik kurallarına göre sabit şablonları dolduran slot-filler algoritması.
-   * *Avantaj:* Sıfır sayısal hata.
-   * *Kısıt:* Düşük sözcük çeşitliliği, belirli kombinasyonlardan sonra tekrara düşme.
+### 4.2. Dağılım Dışı (OOD, N = 12) ve Hedefli Sınama Çiftleri (N = 6)
+| Model | OOD Sadakat (N=12) | OOD Halüsinasyon | OOV Token | Hedefli Çift Başarısı (N=6) |
+| :--- | :---: | :---: | :---: | :---: |
+| **Kural Tabanlı (Baseline)** | **%100.0** | %0.0 | 0 | **6 / 6 (%100.0)** |
+| **BiGRU Seq2Seq+Attn** | %33.3 | %66.7 | 14 (10/12 maç) | 3 / 6 (%50.0) |
+| **mT5-small (Beam=4)** | **%66.7** | %33.3 | **0 (Alt-sözcük)** | 2 / 6 (%33.3) |
 
-2. **Öğrenilmiş NLP Modeli (Data-to-Text):**
-   * Doğrusallaştırılmış (*linearized*) telemetri dizilerinden bağlamsal başlık ve özet üreten koşullu üretim modeli.
-   * *Avantaj:* Çok yüksek sözcük ve ifade çeşitliliği, zengin anlatı.
-   * *Kritik Odak:* Sayısal sadakat (*faithfulness*) ve halüsinasyon kontrolü.
+### 4.3. Üretim (Decoding) Stratejisi Ablasyonu (`mT5-small`, Test N = 32)
+| Strateji | BLEU | ROUGE-L | Distinct-2 | Sayısal Sadakat |
+| :--- | :---: | :---: | :---: | :---: |
+| **Greedy (`num_beams=1`)** | 13.60 | 0.2745 | **0.4623** | %65.6 |
+| **Beam Search (`k=4`)** | **19.28** | **0.3103** | 0.4018 | **%68.8** |
+| **Top-p Sampling (`p=0.9, T=0.85`)** | 17.47 | 0.3085 | 0.4099 | %59.4 |
 
----
-
-## 📈 4. Bilimsel Değerlendirme Sonuçları
-
-Test kümesi (30 senaryo) üzerinde elde edilen nesnel metrikler:
-
-| Değerlendirme Ölçütü | Kural Tabanlı (Baseline) | Öğrenilmiş NLP Modeli | Hedef / İdeal Aralık | Bilimsel Yorum |
-| :--- | :---: | :---: | :---: | :--- |
-| **BLEU Skoru** | 46.46 | 36.59 | 30.00 – 60.00 | Referans n-gram örtüşmesi |
-| **ROUGE-1 F1** | 0.4469 | 0.3466 | 0.40 – 0.70 | Kelime düzeyi örtüşme |
-| **ROUGE-L F1** | 0.4245 | 0.3293 | 0.35 – 0.65 | En uzun ortak alt dizi akıcılığı |
-| **Distinct-1 (Sözcük Çeşitliliği)** | **0.1721** | **0.4677** | > 0.20 | NLP modeli sözcük çeşitliliğini **%171** artırmıştır. |
-| **Distinct-2 (İfade Çeşitliliği)** | **0.2941** | **0.7360** | > 0.35 | İkili n-gram tekrarı belirgin şekilde kırılmıştır. |
-| **Sayısal Sadakat (Faithfulness)** | **%100.0** | **%100.0** | %100.0 | Tablodaki sayılarla tam tutarlılık sağlanmıştır. |
-| **Halüsinasyon Oranı** | **%0.0** | **%0.0** | %0.0 | Uydurulan sayı veya yanlış kazanan tespiti yoktur. |
-| **Ort. Başlık Uzunluğu** | 2.27 sözcük | 2.27 sözcük | 2 – 3 sözcük | Başlık ekran sınırına tam uyumludur. |
-| **Ort. Özet Uzunluğu** | 15.17 sözcük | 14.77 sözcük | 12 – 18 sözcük | 10 saniyelik okuma süresi sınırını aşmamaktadır. |
-
----
-
-## 🚀 5. Kurulum ve Çalıştırma
-
-### Gereksinimler:
-* Python 3.10+
-
-### Adım Adım Çalıştırma:
-
-1. **Depoyu Klonlayın ve Klasöre Geçin:**
-   ```bash
-   cd Echophobia_NLP_Summary
-   ```
-
-2. **Veri Kümesini Yeniden Üretmek İçin:**
-   ```bash
-   python data/data_generator.py
-   ```
-
-3. **Karşılaştırmalı Testi ve Metrik Tablosunu Çalıştırmak İçin:**
-   ```bash
-   python src/run_comparison.py
-   ```
-
-4. **İnteraktif Test Panelini Çalıştırmak İçin:**
-   ```bash
-   python src/demo_interactive.py
-   ```
-
-5. **Jupyter Notebook Üzerinden Görsel İnceleme:**
-   ```bash
-   jupyter notebook notebooks/exploration_and_demo.ipynb
-   ```
+![Test Kümesi Karşılaştırması](reports/figures/fig2_model_comparison.png)
+![Çeşitlilik ve Sadakat Ödünleşimi](reports/figures/fig3_tradeoff_pareto.png)
 
 ---
 
-## 📁 6. Proje Klasör Yapısı
+## 5. Kurulum ve Yeniden Üretim Adımları
 
+```bash
+# 1. Depoyu klonlayın ve sanal ortamı kurun (Python 3.10+ önerilir)
+git clone https://github.com/KeremTancan/Echophobia_NLP_Summary.git
+cd Echophobia_NLP_Summary
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install -r requirements.txt
+
+# 2. Birim ve regresyon testlerini çalıştırın (6 test, 400 referans + 212 baseline denetimi)
+python tests/test_pipeline.py
+
+# 3. Modelleri sıfırdan eğitin (GPU önerilir; models_saved/ içine kaydeder)
+python src/models/train_seq2seq.py
+python src/models/train_mt5.py
+
+# 4. Tam kıyaslama, OOD stres testi, minimal pairs ve decoding ablasyonunu çalıştırın
+python src/run_comparison.py
+
+# 5. Grafikleri, canlı CLI demosunu ve TÜBİTAK 2209-A raporunu üretin
+python src/visualization.py
+python src/demo_interactive.py
+python src/build_report.py
 ```
+
+*(Not: Eğitilmiş model ağırlıkları `models_saved/` büyük ikili dosyalar olduğundan `.gitignore` ile hariç tutulmuştur; yukarıdaki 3. adım komutları ile deterministik `SEED=42` kullanılarak birebir yeniden üretilebilir.)*
+
+---
+
+## 6. Proje Klasör Yapısı
+
+```text
 Echophobia_NLP_Summary/
-├── .gitignore
 ├── README.md
 ├── requirements.txt
-├── docs/
-│   └── nlp_proje_raporu.md              # Ders proje öneri raporu
+├── .gitignore
 ├── data/
-│   ├── raw/
-│   │   └── telemetry_scenarios_200.json # 200 senaryoluk ham veri kümesi
-│   ├── processed/
-│   │   ├── train.json                   # %70 Eğitim verisi (140 senaryo)
-│   │   ├── val.json                     # %15 Doğrulama verisi (30 senaryo)
-│   │   └── test.json                    # %15 Test verisi (30 senaryo)
-│   ├── evaluation_results.json          # Test değerlendirme çıktıları ve metrikler
-│   └── data_generator.py                # Sentetik veri ve referans metin üretici
+│   ├── data_generator.py                 # 8 arketipli katmanlı veri kümesi üretici
+│   ├── evaluation_results.json           # Doğrulanmış tüm deneysel ölçüm çıktıları
+│   ├── raw/telemetry_scenarios_200.json  # 200 senaryo, 400 referans ham derlem
+│   └── processed/
+│       ├── train.json                    # 136 eğitim senaryosu (17/arketip)
+│       ├── val.json                      # 32 doğrulama senaryosu (4/arketip)
+│       ├── test.json                     # 32 bağımsız test senaryosu (4/arketip)
+│       ├── ood_stress_test.json          # 12 dağılım dışı uç senaryo
+│       ├── minimal_pairs_test.json       # 6 hedefli sınama çifti
+│       └── role_intros.json              # 6 oyun başı rol başlangıç metni
 ├── src/
-│   ├── __init__.py
-│   ├── linearizer.py                    # Telemetri -> Token dizisi dönüştürücü
-│   ├── baseline/
-│   │   ├── __init__.py
-│   │   └── rule_based_generator.py      # Kural ve şablon tabanlı slot-filler
+│   ├── text_utils.py                     # Unicode NFC + Türkçe küçük harf + ayrıştırıcı
+│   ├── linearizer.py                     # Telemetri -> doğrusal dizi dönüştürücü
+│   ├── baseline/rule_based_generator.py  # 8 dallı kural tabanlı başlangıç sistemi
 │   ├── models/
-│   │   ├── __init__.py
-│   │   ├── learned_generator.py         # Koşullu NLP metin üreticisi
-│   │   ├── pytorch_seq2seq.py           # PyTorch Encoder-Decoder + Attention mimarisi
-│   │   └── seq2seq_model.py             # Kelime dağarcığı ve tokenizasyon
+│   │   ├── seq2seq_model.py              # Eğitim-only NFC kelime sözlüğü
+│   │   ├── pytorch_seq2seq.py            # BiGRU Encoder-Decoder + Bahdanau Attention
+│   │   ├── train_seq2seq.py              # Seq2Seq eğitim & çıkarım betiği
+│   │   └── train_mt5.py                  # google/mt5-small Adafactor bf16 ince ayar
 │   ├── evaluation/
-│   │   ├── __init__.py
-│   │   ├── metrics.py                   # BLEU, ROUGE-1/L, Distinct-1/2, Uzunluk
-│   │   └── faithfulness.py              # Sayısal sadakat ve halüsinasyon denetimi
-│   ├── run_comparison.py                # Otomatik kıyaslama ve sonuç tablosu üretici
-│   └── demo_interactive.py             # Konsol üzerinden canlı senaryo test aracı
-└── notebooks/
-    └── exploration_and_demo.ipynb       # İnteraktif Jupyter Notebook demosu
+│   │   ├── metrics.py                    # sacrebleu, rouge-score, Distinct-1/2, uzunluk
+│   │   └── faithfulness.py               # Sayısal halüsinasyon, omission ve tekrar denetçisi
+│   ├── run_comparison.py                 # Uçtan uca deney ve hata analizi motoru
+│   ├── visualization.py                  # 5 adet 300-DPI akademik grafik üreticisi
+│   ├── demo_interactive.py               # 3 modeli canlı kıyaslayan CLI demosu
+│   └── build_report.py                   # TÜBİTAK 2209-A PDF ve DOCX rapor üretici
+├── tests/
+│   └── test_pipeline.py                  # 6 kapsamlı birim ve regresyon testi
+├── notebooks/
+│   └── exploration_and_demo.ipynb        # İnteraktif Jupyter Notebook inceleme demosu
+├── docs/
+│   └── nlp_proje_raporu.md               # Dönem başı proje öneri raporu
+└── reports/
+    ├── Echophobia_NLP_TUBITAK_2209A_Sonuc_Raporu.pdf
+    ├── Echophobia_NLP_TUBITAK_2209A_Sonuc_Raporu.docx
+    └── figures/                          # Oyun içi ekran görüntüleri + 5 deney grafiği
 ```
-
----
-
-## 👥 Proje Ekibi & İletişim
-Bu proje Doğal Dil İşleme dersi kapsamında **Echophobia** oyun projesi telemetrisi üzerinde yürütülmüştür.

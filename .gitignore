@@ -54,3 +54,10 @@ ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
 .DS_Store
+
+# Course materials (do not redistribute copyrighted lecture slides/textbook)
+hafta-*.pdf
+kitap.pdf
+donem-projesi-*.pdf
+DDİ Rapor.pdf
+reports/*.html

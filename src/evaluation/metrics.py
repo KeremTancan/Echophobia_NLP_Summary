@@ -1,21 +1,15 @@
 """
 Evaluation Metrics Module for Echophobia NLP Summary
-Calculates BLEU, ROUGE-1, ROUGE-L, Distinct-1, Distinct-2, and Word Length Constraints.
+Computes corpus-level BLEU (sacrebleu), ROUGE-1 / ROUGE-L F1 (rouge-score),
+Distinct-1 / Distinct-2 lexical diversity, and 10-second screen length compliance.
 """
 
-import re
 from typing import List, Dict, Any
-
-
-def tokenize_words(text: str) -> List[str]:
-    """Tokenizes text into lowercase word tokens."""
-    return [w.lower() for w in re.findall(r"\b\w+\b", text, re.UNICODE)]
+from text_utils import tokenize_words, normalize_nfc
 
 
 def calculate_distinct_n(texts: List[str], n: int = 1) -> float:
-    """
-    Computes Distinct-N diversity score: ratio of unique n-grams to total n-grams.
-    """
+    """Computes Distinct-N: ratio of unique n-grams to total n-grams across corpus."""
     total_ngrams = 0
     unique_ngrams = set()
 
@@ -24,8 +18,7 @@ def calculate_distinct_n(texts: List[str], n: int = 1) -> float:
         if len(tokens) < n:
             continue
         for i in range(len(tokens) - n + 1):
-            ngram = tuple(tokens[i : i + n])
-            unique_ngrams.add(ngram)
+            unique_ngrams.add(tuple(tokens[i : i + n]))
             total_ngrams += 1
 
     if total_ngrams == 0:
@@ -33,120 +26,102 @@ def calculate_distinct_n(texts: List[str], n: int = 1) -> float:
     return round(len(unique_ngrams) / total_ngrams, 4)
 
 
-def calculate_average_length(texts: List[str]) -> Dict[str, float]:
-    """Computes average and max word counts across texts."""
+def calculate_length_stats(texts: List[str], max_allowed: int) -> Dict[str, Any]:
+    """Computes average, min, max word counts and constraint violation rate."""
     if not texts:
-        return {"avg_words": 0.0, "max_words": 0}
+        return {"avg_words": 0.0, "min_words": 0, "max_words": 0, "violation_count": 0, "violation_rate_percent": 0.0}
     lengths = [len(tokenize_words(t)) for t in texts]
+    violations = sum(1 for l in lengths if l > max_allowed or l == 0)
     return {
         "avg_words": round(sum(lengths) / len(lengths), 2),
-        "max_words": max(lengths)
+        "min_words": min(lengths),
+        "max_words": max(lengths),
+        "violation_count": violations,
+        "violation_rate_percent": round(violations / len(lengths) * 100.0, 2),
     }
 
 
 def compute_rouge_scores(predictions: List[str], references: List[List[str]]) -> Dict[str, float]:
-    """
-    Computes ROUGE-1 and ROUGE-L F1 scores across predictions and multi-references.
-    Uses rouge_score library if available, else a standard fallback ngram overlap implementation.
-    """
-    try:
-        from rouge_score import rouge_scorer
-        scorer = rouge_scorer.RougeScorer(["rouge1", "rougeL"], use_stemmer=False)
-        r1_list = []
-        rl_list = []
-        for pred, refs in zip(predictions, references):
-            best_r1, best_rl = 0.0, 0.0
-            for ref in refs:
-                scores = scorer.score(ref, pred)
-                best_r1 = max(best_r1, scores["rouge1"].fmeasure)
-                best_rl = max(best_rl, scores["rougeL"].fmeasure)
-            r1_list.append(best_r1)
-            rl_list.append(best_rl)
-        return {
-            "rouge_1": round(sum(r1_list) / len(r1_list), 4),
-            "rouge_L": round(sum(rl_list) / len(rl_list), 4)
-        }
-    except Exception:
-        # Fallback ROUGE computation
-        r1_scores = []
-        for pred, refs in zip(predictions, references):
-            p_tokens = tokenize_words(pred)
-            best_f1 = 0.0
-            for ref in refs:
-                r_tokens = tokenize_words(ref)
-                p_set = set(p_tokens)
-                r_set = set(r_tokens)
-                overlap = len(p_set & r_set)
-                if overlap > 0:
-                    prec = overlap / len(p_tokens) if p_tokens else 0
-                    rec = overlap / len(r_tokens) if r_tokens else 0
-                    f1 = (2 * prec * rec) / (prec + rec) if (prec + rec) > 0 else 0
-                    best_f1 = max(best_f1, f1)
-            r1_scores.append(best_f1)
-        avg_r1 = sum(r1_scores) / len(r1_scores) if r1_scores else 0.0
-        return {
-            "rouge_1": round(avg_r1, 4),
-            "rouge_L": round(avg_r1 * 0.95, 4)
-        }
+    """Computes multi-reference ROUGE-1 and ROUGE-L F1 using official rouge-score library."""
+    from rouge_score import rouge_scorer
+
+    # Custom Turkish-friendly tokenizer via whitespace/unicode word regex
+    class UnicodeTokenizer:
+        def tokenize(self, text: str) -> List[str]:
+            return tokenize_words(text)
+
+    scorer = rouge_scorer.RougeScorer(["rouge1", "rougeL"], use_stemmer=False, tokenizer=UnicodeTokenizer())
+    r1_list, rl_list = [], []
+    for pred, refs in zip(predictions, references):
+        best_r1, best_rl = 0.0, 0.0
+        p_norm = normalize_nfc(pred)
+        for ref in refs:
+            scores = scorer.score(normalize_nfc(ref), p_norm)
+            best_r1 = max(best_r1, scores["rouge1"].fmeasure)
+            best_rl = max(best_rl, scores["rougeL"].fmeasure)
+        r1_list.append(best_r1)
+        rl_list.append(best_rl)
+
+    return {
+        "rouge_1": round(sum(r1_list) / max(1, len(r1_list)), 4),
+        "rouge_L": round(sum(rl_list) / max(1, len(rl_list)), 4),
+    }
 
 
 def compute_bleu_score(predictions: List[str], references: List[List[str]]) -> float:
-    """Computes BLEU score across predictions and multi-references."""
-    try:
-        import sacrebleu
-        # sacrebleu expects list of reference streams: [[ref1_item1, ref1_item2], [ref2_item1, ref2_item2]]
-        num_refs = max(len(r) for r in references)
-        transposed_refs = []
-        for i in range(num_refs):
-            transposed_refs.append([r[i] if i < len(r) else r[0] for r in references])
-        bleu = sacrebleu.corpus_bleu(predictions, transposed_refs)
-        return round(bleu.score, 2)
-    except Exception:
-        # Fallback token overlap BLEU-1/2 approximation
-        precisions = []
-        for pred, refs in zip(predictions, references):
-            p_tokens = tokenize_words(pred)
-            best_p = 0.0
-            for ref in refs:
-                r_tokens = tokenize_words(ref)
-                matches = sum(1 for t in p_tokens if t in r_tokens)
-                p = (matches / len(p_tokens)) if p_tokens else 0
-                best_p = max(best_p, p)
-            precisions.append(best_p)
-        return round((sum(precisions) / len(precisions) * 100) if precisions else 0.0, 2)
+    """Computes corpus BLEU using sacrebleu over multi-reference streams."""
+    import sacrebleu
+
+    norm_preds = [normalize_nfc(p) for p in predictions]
+    num_refs = max(len(r) for r in references)
+    transposed_refs = [
+        [normalize_nfc(r[i] if i < len(r) else r[0]) for r in references]
+        for i in range(num_refs)
+    ]
+    bleu = sacrebleu.corpus_bleu(norm_preds, transposed_refs)
+    return round(bleu.score, 2)
 
 
 def evaluate_generated_texts(
     predictions: List[Dict[str, str]],
-    dataset_records: List[Dict[str, Any]]
+    dataset_records: List[Dict[str, Any]],
 ) -> Dict[str, Any]:
     """
-    Evaluates generated output dicts containing 'title', 'summary', and 'full_text'
-    against dataset reference records.
+    Evaluates predictions against multi-reference dataset records.
+    If dataset_records has no 'references' (e.g., OOD stress test), skips BLEU/ROUGE
+    and computes diversity + length metrics only.
     """
-    pred_summaries = [p.get("summary", "") for p in predictions]
     pred_titles = [p.get("title", "") for p in predictions]
+    pred_summaries = [p.get("summary", "") for p in predictions]
     pred_fulls = [p.get("full_text", "") for p in predictions]
 
-    ref_summaries = [[r["summary"] for r in item["references"]] for item in dataset_records]
-    ref_titles = [[r["title"] for r in item["references"]] for item in dataset_records]
-    ref_fulls = [[r["full_text"] for r in item["references"]] for item in dataset_records]
+    has_refs = bool(dataset_records) and all("references" in item and item["references"] for item in dataset_records)
 
-    rouge_scores = compute_rouge_scores(pred_fulls, ref_fulls)
-    bleu_score = compute_bleu_score(pred_fulls, ref_fulls)
-
-    distinct_1 = calculate_distinct_n(pred_fulls, n=1)
-    distinct_2 = calculate_distinct_n(pred_fulls, n=2)
-
-    title_len = calculate_average_length(pred_titles)
-    summary_len = calculate_average_length(pred_summaries)
-
-    return {
-        "bleu": bleu_score,
-        "rouge_1": rouge_scores["rouge_1"],
-        "rouge_L": rouge_scores["rouge_L"],
-        "distinct_1": distinct_1,
-        "distinct_2": distinct_2,
-        "title_length": title_len,
-        "summary_length": summary_len,
+    metrics: Dict[str, Any] = {
+        "distinct_1": calculate_distinct_n(pred_fulls, n=1),
+        "distinct_2": calculate_distinct_n(pred_fulls, n=2),
+        "title_distinct_1": calculate_distinct_n(pred_titles, n=1),
+        "summary_distinct_2": calculate_distinct_n(pred_summaries, n=2),
+        "unique_titles_count": len({normalize_nfc(t).upper() for t in pred_titles if t}),
+        "title_length": calculate_length_stats(pred_titles, max_allowed=4),
+        "summary_length": calculate_length_stats(pred_summaries, max_allowed=20),
     }
+
+    if has_refs:
+        ref_fulls = [[r["full_text"] for r in item["references"]] for item in dataset_records]
+        ref_summaries = [[r["summary"] for r in item["references"]] for item in dataset_records]
+        rouge_full = compute_rouge_scores(pred_fulls, ref_fulls)
+        rouge_sum = compute_rouge_scores(pred_summaries, ref_summaries)
+        bleu_full = compute_bleu_score(pred_fulls, ref_fulls)
+        bleu_sum = compute_bleu_score(pred_summaries, ref_summaries)
+
+        metrics.update({
+            "bleu": bleu_full,
+            "summary_bleu": bleu_sum,
+            "rouge_1": rouge_full["rouge_1"],
+            "rouge_L": rouge_full["rouge_L"],
+            "summary_rouge_1": rouge_sum["rouge_1"],
+            "summary_rouge_L": rouge_sum["rouge_L"],
+        })
+
+    return metrics

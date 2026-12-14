@@ -1,335 +1,347 @@
 """
-Echophobia NLP Summary - Synthetic Scenario and Parallel Dataset Generator
-Generates 200 high-fidelity game telemetry scenarios paired with 2 human-quality reference titles and summaries.
+Echophobia NLP Summary - Stratified 8-Archetype Telemetry Scenario & Parallel Corpus Generator
+Generates 200 balanced post-match telemetry scenarios (25 per archetype) paired with
+2 human-written reference title+summary targets (400 parallel pairs total).
+
+Stratified split (zero match_id leakage):
+  - Train: 136 scenarios (17 per archetype)
+  - Val:    32 scenarios ( 4 per archetype)
+  - Test:   32 scenarios ( 4 per archetype)
+
+Run with `--force` to regenerate JSON files in data/raw/ and data/processed/.
 """
 
+import sys
 import json
 import random
+import argparse
+import unicodedata
 from pathlib import Path
 from typing import Dict, List, Any
 
-# Fixed seed for deterministic, reproducible generation
 SEED = 42
-random.seed(SEED)
+
+
+def nfc(text: str) -> str:
+    return unicodedata.normalize("NFC", text)
+
+
+RESULT_TR = {
+    "HUNTER_VICTORY": "AVCI_ZAFERİ",
+    "RUNNER_VICTORY": "KAÇAN_ZAFERİ",
+}
 
 SCENARIO_CONFIGS = [
     {
         "type": "SWIFT_MASSACRE",
-        "count": 30,
+        "count": 25,
         "result": "HUNTER_VICTORY",
-        "duration_range": (80, 175),  # 01:20 - 02:55
+        "duration_range": (80, 175),
         "escaped_count": 0,
-        "batteries_range": (0, 1),
+        "batteries_range": (1, 1),
         "hunter_downs_range": (3, 4),
         "runner_revives_range": (0, 1),
         "titles": [
-            ("SWIFT MASSACRE!", "HIZLI KATLİAM!"),
-            ("NO ESCAPE!", "KAÇIŞ YOK!"),
-            ("EARLY EXTINCTION!", "ERKEN İNFAZ!"),
-            ("BRUTAL SLAUGHTER!", "ACIMASIZ AV!"),
-            ("MERCILESS PURSUIT!", "MERHAMETSİZ TAKİP!"),
-            ("INSTANT TERROR!", "ANİ DEHŞET!"),
+            "SWIFT MASSACRE!", "MERCILESS BLITZ!", "EARLY EXTINCTION!",
+            "BRUTAL SLAUGHTER!", "NO TIME TO RUN!", "INSTANT TERROR!",
         ],
-        "summary_templates_ref1": [
-            "Avcı kaçışa fırsat tanımadı: {escaped}/{total_runners} kaçanla sadece {batteries} bataryanın ardından {duration_min} dakikada tüm ekip avlandı.",
-            "Korku kısa sürdü; Avcı {duration_min} dakikada {downs} düşürme ile {escaped} kaçana izin vermeden ritüeli durdurdu.",
-            "Daha ilk bataryada av başladı; {duration_min} dakikalık baskında {total_runners} kurbanın tamamı saf dışı kaldı.",
+        "templates_ref1": [
+            "Yıldırım gibi biten avda Avcı {duration_min} dakikada {downs} düşürme yaparak {batteries} bataryada kalan kurbanları sildi.",
+            "Avcı kaçışa fırsat tanımadı: {escaped}/3 kaçanla yalnız {batteries} bataryanın ardından {duration_min} dakikada tüm ekip avlandı.",
+            "Korku kısa sürdü; Avcı {duration_min} dakikada {downs} düşürmeyle {batteries} bataryada kalan ekibi saf dışı bıraktı.",
         ],
-        "summary_templates_ref2": [
-            "{duration_min} dakikalık yıldırım avı: Sunağa sadece {batteries} batarya ulaştı ve kaçan sayısı {escaped} olarak kaldı.",
-            "Kaçanlar organize olamadı; {downs} av hamlesiyle {duration_min} dakika içinde avcının ezici zaferi ilan edildi.",
-            "Avcının erken darbesiyle {batteries} bataryada kalan kurbanların hiçbiri ({escaped}/{total_runners}) {duration_min} dakikayı aşamadı.",
-        ]
+        "templates_ref2": [
+            "{duration_min} dakikalık ezici üstünlük: Sunağa yalnız {batteries} batarya ulaştı ve kaçan sayısı {escaped} kaldı.",
+            "Kaçanlar toparlanamadı; {downs} düşürme ile {duration_min} dakika içinde Avcının kesin zaferi ilan edildi.",
+            "Avcının erken hamlesiyle {batteries} bataryada kalan kurbanların hiçbiri ({escaped}/3) {duration_min} dakikayı geçemedi.",
+        ],
     },
     {
-        "type": "RITUAL_COMPLETED_BUT_AMBUSHED",
-        "count": 30,
+        "type": "ZERO_BATTERY_LOCKDOWN",
+        "count": 25,
         "result": "HUNTER_VICTORY",
-        "duration_range": (360, 540),  # 06:00 - 09:00
+        "duration_range": (65, 320),
         "escaped_count": 0,
-        "batteries_range": (5, 5),
-        "hunter_downs_range": (6, 9),
-        "runner_revives_range": (3, 6),
-        "titles": [
-            ("AMBUSH AT GATE!", "KAPIDA PUSU!"),
-            ("RITUAL SHATTERED!", "KIRILAN RİTÜEL!"),
-            ("SO CLOSE YET FAILED!", "KAPININ EŞİĞİNDE!"),
-            ("HEARTBREAK AT ALTAR!", "SUNAKTA BOZGUN!"),
-            ("TRAGIC COLLAPSE!", "TRAJİK SON!"),
-        ],
-        "summary_templates_ref1": [
-            "5 batarya tamamlandı ancak çıkış kapısında pusuya düşen {total_runners} kaçandan hiçbiri {duration_min} dakikalık savaşta sağ çıkamadı.",
-            "Tüm bataryalar sunağa taşınsa da Avcı kapıyı tuttu; {downs} düşürme sonrası {escaped} kişi kurtulabildi.",
-            "Büyük ritüel tamamlandı fakat {revives} kurtarma denemesine rağmen avcı {duration_min} dakikada kaçışı kanla mühürledi.",
-        ],
-        "summary_templates_ref2": [
-            "Kaçanlar 5 bataryayı taktı fakat son kapıda ezildi; {duration_min} dakikalık direnişte kaçan sayısı {escaped} oldu.",
-            "Çıkış kapısındaki kıyım: {revives} kurtarmaya karşılık {downs} düşürme yapan Avcı, {duration_min} dakikada ritüeli hezimete çevirdi.",
-            "Tamamlanan 5 batarya umut verse de Avcı geçit vermedi; {duration_min} dakika sonunda sıfır kaçanla av zaferi geldi.",
-        ]
-    },
-    {
-        "type": "ATTRITION_HUNT",
-        "count": 30,
-        "result": "HUNTER_VICTORY",
-        "duration_range": (420, 660),  # 07:00 - 11:00
-        "escaped_count": 0,
-        "batteries_range": (2, 4),
-        "hunter_downs_range": (5, 8),
-        "runner_revives_range": (3, 6),
-        "titles": [
-            ("WAR OF ATTRITION!", "TÜKENİŞ SAVAŞI!"),
-            ("RELENTLESS HUNT!", "AMANSIZ TAKİP!"),
-            ("BLOODY RESISTANCE!", "KANLI DİRENİŞ!"),
-            ("EXHAUSTION CLAIMS ALL!", "TÜKENEN UMUTLAR!"),
-            ("BITTER DEFEAT!", "ACI BOZGUN!"),
-        ],
-        "summary_templates_ref1": [
-            "{duration_min} dakikalık dişe diş mücadelede {batteries} batarya yerleştirildi ancak {downs} düşürme sonrası direniş çöktü.",
-            "Kaçanlar {revives} kez birbirini kurtardı fakat {duration_min} dakika sonunda Avcı {batteries} bataryada kalan ekibi tüketti.",
-            "Uzun süren amansız kovalamaca: {batteries} batarya ve {revives} kurtarmaya rağmen {duration_min} dakikada sıfır kaçanla sonlandı.",
-        ],
-        "summary_templates_ref2": [
-            "Avcı sabırla avladı; {duration_min} dakikada {downs} düşürme ile {batteries} bataryaya ulaşan tüm kaçanları etkisiz kıldı.",
-            "{duration_min} dakikalık yıpratma savaşında {revives} canlandırma yapıldı ama {escaped} kaçanla avcının mutlak üstünlüğü perçinlendi.",
-            "Kaçanların {batteries} bataryalık gayreti yetmedi; {duration_min} dakikalık gerilimde avcı adım adım zafere yürüdü.",
-        ]
-    },
-    {
-        "type": "TEAM_TRIUMPH_FLAWLESS",
-        "count": 30,
-        "result": "RUNNER_VICTORY",
-        "duration_range": (180, 310),  # 03:00 - 05:10
-        "escaped_count": 3,
-        "batteries_range": (5, 5),
-        "hunter_downs_range": (0, 2),
+        "batteries_range": (0, 0),
+        "hunter_downs_range": (3, 6),
         "runner_revives_range": (0, 2),
         "titles": [
-            ("FLAWLESS ESCAPE!", "KUSURSUZ KAÇIŞ!"),
-            ("MASTERFUL RITUAL!", "KUSURSUZ RİTÜEL!"),
-            ("PERFECT RUN!", "TAM KADRO KURTULUŞ!"),
-            ("HUNTER OUTPLAYED!", "AVC коло EVRİLDİ!"),
-            ("TOTAL TRIUMPH!", "MUTLAK ZAFER!"),
+            "COMPLETE SHUTOUT!", "TOTAL LOCKDOWN!", "RITUAL DENIED!",
+            "ZERO PROGRESS!", "SILENCED IN DARKNESS!", "NOWHERE TO HIDE!",
         ],
-        "summary_templates_ref1": [
-            "Kusursuz ekip çalışması: 5 bataryayı {duration_min} dakikada tamamlayan {escaped} kaçan da tek fire vermeden kurtuldu.",
-            "Avcıya geçit yok: {duration_min} dakikada tamamlanan ritüel sonrası {escaped}/{total_runners} oyuncu güvenle haritayı terk etti.",
-            "Hızlı ve organize kaçış; sadece {downs} düşürme yaşayan ekip, {duration_min} dakikada 5 bataryayla zafere ulaştı.",
+        "templates_ref1": [
+            "Ritüel hiç başlayamadı: 0 batarya ve 0/3 kaçanla {duration_min} dakikalık tam hakimiyet Avcının oldu.",
+            "Avcı haritayı kilitledi: {duration_min} dakikada 0 batarya, {downs} düşürme ve sıfır kaçanla kusursuz av.",
+            "Tek bir batarya bile takılamadı; {duration_min} dakikalık tek taraflı avda {downs} düşürmeyle Avcı kazandı.",
         ],
-        "summary_templates_ref2": [
-            "{duration_min} dakikada 5 batarya kuruldu ve {escaped} kaçanın tamamı avcıyı geride bırakarak zaferi kucakladı.",
-            "Ritüel hızla mühürlendi; {downs} darbeye karşın {escaped} oyuncu {duration_min} dakikada eksiksiz kaçmayı başardı.",
-            "Kaçanların taktik zaferi: 5 batarya tamamlandı, {duration_min} dakikalık fırtınada {escaped} kurban da özgürlüğe kavuştu.",
-        ]
-    },
-    {
-        "type": "NARROW_ESCAPE_HIGH_CASUALTY",
-        "count": 30,
-        "result": "RUNNER_VICTORY",
-        "duration_range": (360, 600),  # 06:00 - 10:00
-        "escaped_count": 2,
-        "batteries_range": (5, 5),
-        "hunter_downs_range": (4, 7),
-        "runner_revives_range": (2, 5),
-        "titles": [
-            ("BITTERSWEET ESCAPE!", "BURUK KURTULUŞ!"),
-            ("SACRIFICE FOR SURVIVAL!", "BEDEL ÖDENEN ZAFER!"),
-            ("BLOOD AT THE GATE!", "KAPIDAKİ BEDEL!"),
-            ("SURVIVORS EMERGE!", "HAYATTA KALANLAR!"),
-            ("NARROW VICTORY!", "KIL PAYI ZAFER!"),
+        "templates_ref2": [
+            "Tam bir hezimet: {revives} kurtarmaya rağmen 0 bataryada kalan ekip {duration_min} dakikada Avcıya yenildi.",
+            "Kaçanlar sunağa yaklaşamadı; {duration_min} dakika sonunda 0/5 batarya ve 0/3 kaçanla maç bitti.",
+            "Avcı geçit vermedi; {downs} düşürme sonrası 0 bataryada kalan tüm kurbanlar {duration_min} dakikada elendi.",
         ],
-        "summary_templates_ref1": [
-            "Ağır kayıplarla gelen zafer: {downs} düşürme ve 1 kurbanın ardından {escaped} kaçan {duration_min} dakikada kapıdan süzüldü.",
-            "5 batarya devreye girdi; {revives} kurtarma ile direnen kaçanlar {duration_min} dakika sonunda 2 kişiyle kaçışı başardı.",
-            "Büyük fedakarlıkla {duration_min} dakikada biten maçta, Avcının {downs} düşürmesine rağmen {escaped} oyuncu kurtuldu.",
-        ],
-        "summary_templates_ref2": [
-            "{duration_min} dakikalık kanlı mücadele: 1 arkadaşları geride kalsa da {escaped} kaçan 5 bataryayı takıp kurtuldu.",
-            "Avcının {downs} darbesine direnen ekipte {revives} canlandırma yapıldı; {duration_min} dakika sonunda {escaped} kişi sağ çıktı.",
-            "Kapıda verilen cana rağmen 5 batarya tamamlandı; {duration_min} dakikalık cehennemden {escaped} kaçan sıyrıldı.",
-        ]
-    },
-    {
-        "type": "LAST_RUNNER_HEROICS",
-        "count": 25,
-        "result": "RUNNER_VICTORY",
-        "duration_range": (380, 640),  # 06:20 - 10:40
-        "escaped_count": 1,
-        "batteries_range": (5, 5),
-        "hunter_downs_range": (5, 8),
-        "runner_revives_range": (2, 5),
-        "titles": [
-            ("LONE SURVIVOR!", "SON KURTULAN!"),
-            ("HEROIC CLUTCH!", "SON NEFESTE KAÇIŞ!"),
-            ("MIRACLE AT EXIT!", "MUCİZEVİ KURTULUŞ!"),
-            ("THE SOLE ESCAPE!", "TEK BAŞINA ZAFER!"),
-            ("CLUTCH MOMENT!", "KRİTİK HAMLE!"),
-        ],
-        "summary_templates_ref1": [
-            "İki arkadaşı düşen son kaçan, 5. bataryayı takarak {duration_min} dakikalık gerilimin ardından tek başına kurtuldu.",
-            "Tek kişilik mucize: {downs} düşürmeye rağmen pes etmeyen son kurban, {duration_min} dakikada kapıdan tek başına çıktı.",
-            "Takım arkadaşları elense de son kaçan {duration_min} dakikada 5 bataryayı tamamlayıp avcıyı atlatmayı bildi.",
-        ],
-        "summary_templates_ref2": [
-            "{duration_min} dakikalık kabustan tek sağ çıkan: {downs} av hamlesine rağmen son kurban kapıya ulaştı.",
-            "Büyük drama; {revives} canlandırma yetmedi ama son hayatta kalan {duration_min} dakikada ritüeli bitirip kaçtı.",
-            "Tek bir kurtulan ({escaped}/{total_runners}); {duration_min} dakikalık ölüm kalım savaşında 5 bataryayı mühürleyip kurtuldu.",
-        ]
     },
     {
         "type": "EARLY_COLLAPSE",
         "count": 25,
         "result": "HUNTER_VICTORY",
-        "duration_range": (180, 270),  # 03:00 - 04:30
+        "duration_range": (180, 270),
         "escaped_count": 0,
         "batteries_range": (1, 2),
-        "hunter_downs_range": (3, 5),
+        "hunter_downs_range": (4, 6),
+        "runner_revives_range": (1, 2),
+        "titles": [
+            "PREMATURE FALL!", "DARK AMBUSH!", "QUICK COLLAPSE!",
+            "BROKEN DEFENSE!", "FAILED RITUAL!", "SHATTERED HOPE!",
+        ],
+        "templates_ref1": [
+            "Ritüel {batteries} bataryada yarıda kaldı; Avcı {duration_min} dakikada {downs} düşürme ile kaçanları durdurdu.",
+            "Savunma erken çöktü: {revives} kurtarma çabasına rağmen {batteries} bataryada kalan ekip {duration_min} dakikada elendi.",
+            "{duration_min} dakikalık hızlı çatışmada {batteries} batarya kaçış için yetersiz kaldı ve 0/3 kaçanla Avcı kazandı.",
+        ],
+        "templates_ref2": [
+            "Direniş erken kırıldı; {downs} düşürme gören kaçanlar {duration_min} dakikada {batteries} bataryayla elendi.",
+            "Avcının baskısı sonuç verdi: {duration_min} dakikada yalnız {batteries}/5 batarya yerleştirildi ve kimse kurtulamadı.",
+            "Kısa süren serüven: {batteries} batarya taşınmasına karşın Avcı {duration_min} dakikada 3 kaçanı da saf dışı bıraktı.",
+        ],
+    },
+    {
+        "type": "ATTRITION_HUNT",
+        "count": 25,
+        "result": "HUNTER_VICTORY",
+        "duration_range": (420, 660),
+        "escaped_count": 0,
+        "batteries_range": (2, 4),
+        "hunter_downs_range": (5, 9),
+        "runner_revives_range": (3, 6),
+        "titles": [
+            "WAR OF ATTRITION!", "RELENTLESS HUNT!", "BLOODY RESISTANCE!",
+            "EXHAUSTION CLAIMS ALL!", "BITTER DEFEAT!", "LONG NIGHTMARES!",
+        ],
+        "templates_ref1": [
+            "{duration_min} dakikalık dişe diş mücadelede {batteries} batarya takıldı ancak {downs} düşürme sonrası direniş çöktü.",
+            "Nefes kesen {duration_min} dakikalık kovalamacada kaçanlar {batteries} bataryaya ulaştı ama kimse sağ çıkamadı.",
+            "Uzun süren yıpratma savaşı: {batteries}/5 batarya ve {revives} kurtarmaya rağmen {duration_min} dakikada sıfır kaçanla bitti.",
+        ],
+        "templates_ref2": [
+            "{duration_min} dakika süren kanlı mücadelede {downs} kez yere serilen ekip {batteries} bataryada tükendi.",
+            "Kaçanların {batteries} bataryalık inadı yetmedi; {duration_min} dakikada {downs} düşürme kaydeden Avcı zafere uzandı.",
+            "Sabırlı av zafer getirdi: {revives} kurtarma yapılsa da Avcı {duration_min} dakikada {batteries} bataryadaki ekibi durdurdu.",
+        ],
+    },
+    {
+        "type": "RITUAL_COMPLETED_BUT_AMBUSHED",
+        "count": 25,
+        "result": "HUNTER_VICTORY",
+        "duration_range": (360, 540),
+        "escaped_count": 0,
+        "batteries_range": (5, 5),
+        "hunter_downs_range": (6, 10),
+        "runner_revives_range": (3, 7),
+        "titles": [
+            "AMBUSH AT THE EXIT!", "RITUAL SHATTERED!", "HEARTBREAK AT THE GATE!",
+            "SLAUGHTER AT THE ALTAR!", "SO CLOSE YET FALLEN!", "TRAGIC COLLAPSE!",
+        ],
+        "templates_ref1": [
+            "Kapının eşiğinde yıkım: 5 bataryayı kuran ekip {duration_min} dakikalık finalde {downs} düşürmeyle sıfır kaçan verdi.",
+            "Büyük ritüel 5/5 tamamlandı fakat {revives} kurtarmaya rağmen Avcı {duration_min} dakikada kaçışı kanla durdurdu.",
+            "5 batarya tamamlandı ancak çıkış kapısında pusuya düşen 3 kaçandan hiçbiri {duration_min} dakikada sağ çıkamadı.",
+        ],
+        "templates_ref2": [
+            "Kaçanlar 5 bataryayı taktı fakat son kapıda ezildi; {duration_min} dakikalık direnişte kaçan sayısı 0 oldu.",
+            "Ritüeli bitirmek yetmedi; {duration_min} dakikalık finalde Avcı 5 bataryaya rağmen kimseye çıkış izni vermedi.",
+            "Sunağa 5/5 batarya ulaştı ama {downs} düşürme yapan Avcı {duration_min} dakika sonunda zaferi söktü.",
+        ],
+    },
+    {
+        "type": "TEAM_TRIUMPH_FLAWLESS",
+        "count": 25,
+        "result": "RUNNER_VICTORY",
+        "duration_range": (180, 310),
+        "escaped_count": 3,
+        "batteries_range": (5, 5),
+        "hunter_downs_range": (0, 2),
         "runner_revives_range": (0, 2),
         "titles": [
-            ("QUICK COLLAPSE!", "HIZLI ÇÖKÜŞ!"),
-            ("BROKEN DEFENSE!", "DAĞILAN EKİP!"),
-            ("FAILED RITUAL!", "YARIDA KALAN RİTÜEL!"),
-            ("DARK AMBUSH!", "KARANLIK BASKIN!"),
-            ("DISASTER STRIKES!", "FELAKET BASKINI!"),
+            "FLAWLESS ESCAPE!", "MASTERFUL RITUAL!", "PERFECT RUN!",
+            "HUNTER OUTPLAYED!", "TOTAL TRIUMPH!", "UNTOUCHED VICTORY!",
         ],
-        "summary_templates_ref1": [
-            "Ritüel henüz {batteries} bataryadayken çöktü; Avcı {duration_min} dakikada {downs} düşürme ile kaçanlara şans tanımadı.",
-            "Organizasyon eksikliği felaket getirdi: {duration_min} dakikada {escaped} kaçanla sadece {batteries} batarya taşınabildi.",
-            "Kaçanlar tutunamadı; {duration_min} dakika içinde {downs} av darbesi vuran Avcı maçı erken kopardı.",
+        "templates_ref1": [
+            "Kusursuz ekip çalışması: 5 bataryayı {duration_min} dakikada tamamlayan 3 kaçan da tek fire vermeden kurtuldu.",
+            "Avcıyı çaresiz bırakan tempo: {duration_min} dakikada 5 batarya tamamlandı ve 3 kaçanın tamamı özgürlüğe kavuştu.",
+            "Hızlı ve organize kaçış; yalnız {downs} düşürme yaşayan ekip {duration_min} dakikada 5 bataryayla zafere ulaştı.",
         ],
-        "summary_templates_ref2": [
-            "{batteries} bataryada kalan kurbanlar {duration_min} dakikayı geçemedi; {escaped} kurtulanla avcı mutlak hakimiyet kurdu.",
-            "Savunma erken yarıldı: {revives} canlandırmaya rağmen {duration_min} dakikada {total_runners} oyuncu da avlandı.",
-            "{duration_min} dakikalık kısa serüven: {batteries} batarya tamamlanabildi ve tüm kaçanlar ({escaped}/{total_runners}) elendi.",
-        ]
-    }
+        "templates_ref2": [
+            "Tek kayıp bile vermeden {duration_min} dakikada 5 bataryayı teslim eden ekip Avcıyı tamamen alt etti.",
+            "{duration_min} dakikada 5/5 batarya kuruldu ve 3/3 kaçanın tamamı güvenle haritayı terk etti.",
+            "Ritüel hızla mühürlendi; {downs} darbeye karşın 3 kaçan {duration_min} dakikada eksiksiz kaçmayı başardı.",
+        ],
+    },
+    {
+        "type": "NARROW_ESCAPE_HIGH_CASUALTY",
+        "count": 25,
+        "result": "RUNNER_VICTORY",
+        "duration_range": (360, 600),
+        "escaped_count": 2,
+        "batteries_range": (5, 5),
+        "hunter_downs_range": (4, 7),
+        "runner_revives_range": (2, 5),
+        "titles": [
+            "BITTERSWEET ESCAPE!", "SACRIFICE FOR SURVIVAL!", "BLOOD AT THE GATE!",
+            "SURVIVORS EMERGE!", "NARROW VICTORY!", "COSTLY FREEDOM!",
+        ],
+        "templates_ref1": [
+            "Bir takım arkadaşları geride kalsa da 2 kaçan {duration_min} dakikada 5 bataryayı tamamlayıp zaferi kopardı.",
+            "Kıl payı kurtuluş: {duration_min} dakikalık zorlu savaşta {revives} kurtarma sonrası 2/3 kaçan özgürlüğe ulaştı.",
+            "Ağır bedelle gelen galibiyet: {downs} düşürmeye direnen ekipten 2 kaçan {duration_min} dakikada kapıdan süzüldü.",
+        ],
+        "templates_ref2": [
+            "5 batarya uğruna verilen savaş {duration_min} dakika sürdü ve 2 oyuncu Avcının elinden kurtuldu.",
+            "Kanlı finalde 1 kayıp verilse de {revives} kurtarma işe yaradı; {duration_min} dakikada 2/3 kaçan sağ çıktı.",
+            "Avcının {downs} hamlesine rağmen 5 batarya tamamlandı ve {duration_min} dakikada 2 kaçan kurtuldu.",
+        ],
+    },
+    {
+        "type": "LAST_RUNNER_HEROICS",
+        "count": 25,
+        "result": "RUNNER_VICTORY",
+        "duration_range": (380, 640),
+        "escaped_count": 1,
+        "batteries_range": (5, 5),
+        "hunter_downs_range": (5, 8),
+        "runner_revives_range": (2, 5),
+        "titles": [
+            "LONE SURVIVOR!", "HEROIC CLUTCH!", "MIRACLE AT THE EXIT!",
+            "THE SOLE ESCAPE!", "LAST BREATH VICTORY!", "ONE AGAINST DARKNESS!",
+        ],
+        "templates_ref1": [
+            "Son nefeste gelen zafer: {revives} kurtarma sonrası yalnız kalan 1 kaçan {duration_min} dakikada çıkışa ulaştı.",
+            "Karanlıktan tek sağ çıkan: {duration_min} dakikalık ölüm kalım savaşında 5 batarya ile 1/3 kaçan galip geldi.",
+            "İki arkadaşı elense de son kaçan {duration_min} dakikada 5 bataryayı tamamlayıp tek başına kurtuldu.",
+        ],
+        "templates_ref2": [
+            "Tek bir kurtulan (1/3); {duration_min} dakikalık nefes kesen finalde 5 bataryayı tamamlayıp Avcıyı geride bıraktı.",
+            "Tek kişilik mucize: {downs} düşürmeye rağmen pes etmeyen 1 kaçan {duration_min} dakikada kapıdan çıktı.",
+            "Büyük drama: {downs} av darbesinin ardından yalnız 1/3 kaçan {duration_min} dakikada 5 bataryayla kaçtı.",
+        ],
+    },
 ]
 
 
 def format_duration(seconds: int) -> str:
-    m = seconds // 60
-    s = seconds % 60
-    return f"{m:02d}:{s:02d}"
+    return f"{seconds // 60:02d}:{seconds % 60:02d}"
 
 
-def duration_to_text_minutes(seconds: int) -> str:
-    # Approximate minute expression for Turkish summary text (e.g., 2 dakikada, 3 dakikada)
-    m = round(seconds / 60)
-    return str(max(1, m))
+def generate_dataset(seed: int = SEED) -> Dict[str, List[Dict[str, Any]]]:
+    rng = random.Random(seed)
+    all_records: List[Dict[str, Any]] = []
+    train_split: List[Dict[str, Any]] = []
+    val_split: List[Dict[str, Any]] = []
+    test_split: List[Dict[str, Any]] = []
 
-
-def generate_dataset() -> List[Dict[str, Any]]:
-    dataset = []
     global_id = 1
+    for cfg in SCENARIO_CONFIGS:
+        group: List[Dict[str, Any]] = []
+        for _ in range(cfg["count"]):
+            duration = rng.randint(*cfg["duration_range"])
+            batteries = rng.randint(*cfg["batteries_range"])
+            downs = rng.randint(*cfg["hunter_downs_range"])
+            revives = rng.randint(*cfg["runner_revives_range"])
+            escaped = cfg["escaped_count"]
+            dur_fmt = format_duration(duration)
+            dur_min = max(1, round(duration / 60))
 
-    for config in SCENARIO_CONFIGS:
-        for _ in range(config["count"]):
-            duration = random.randint(*config["duration_range"])
-            batteries = random.randint(*config["batteries_range"])
-            downs = random.randint(*config["hunter_downs_range"])
-            revives = random.randint(*config["runner_revives_range"])
-            escaped = config["escaped_count"]
-            total_runners = 3
-
-            dur_formatted = format_duration(duration)
-            dur_min = duration_to_text_minutes(duration)
-
-            context_vars = {
+            ctx = {
                 "duration_min": dur_min,
-                "duration_formatted": dur_formatted,
                 "escaped": escaped,
-                "total_runners": total_runners,
                 "batteries": batteries,
                 "downs": downs,
                 "revives": revives,
             }
 
-            # Select title pair
-            title_pair = random.choice(config["titles"])
-            ref1_title = title_pair[0]
-            ref2_title = title_pair[1]
+            t1, t2 = rng.sample(cfg["titles"], 2)
+            s1 = nfc(rng.choice(cfg["templates_ref1"]).format(**ctx))
+            s2 = nfc(rng.choice(cfg["templates_ref2"]).format(**ctx))
 
-            # Select summaries
-            ref1_tpl = random.choice(config["summary_templates_ref1"])
-            ref2_tpl = random.choice(config["summary_templates_ref2"])
-
-            summary_1 = ref1_tpl.format(**context_vars)
-            summary_2 = ref2_tpl.format(**context_vars)
-
-            # Linearized representation for Seq2Seq / Transformers
-            linearized_input = (
-                f"result: {config['result']} | "
-                f"duration: {dur_formatted} | "
-                f"escaped: {escaped}/{total_runners} | "
-                f"batteries: {batteries}/5 | "
-                f"downs: {downs} | "
-                f"revives: {revives}"
+            lin = nfc(
+                f"özetle: sonuç: {RESULT_TR[cfg['result']]} | süre: {dur_fmt} | dakika: {dur_min} | "
+                f"kaçan: {escaped}/3 | batarya: {batteries}/5 | düşürme: {downs} | kurtarma: {revives}"
             )
 
-            record = {
+            rec = {
                 "match_id": f"ECHO_{global_id:03d}",
-                "scenario_type": config["type"],
+                "scenario_type": cfg["type"],
                 "telemetry": {
-                    "result": config["result"],
+                    "result": cfg["result"],
                     "duration_seconds": duration,
-                    "duration_formatted": dur_formatted,
+                    "duration_formatted": dur_fmt,
                     "escaped_count": escaped,
-                    "total_runners": total_runners,
+                    "total_runners": 3,
                     "batteries_placed": batteries,
                     "total_batteries": 5,
                     "hunter_downs": downs,
                     "runner_revives": revives,
                 },
-                "linearized_input": linearized_input,
+                "linearized_input": lin,
                 "references": [
                     {
                         "ref_id": 1,
-                        "title": ref1_title,
-                        "summary": summary_1,
-                        "full_text": f"{ref1_title} {summary_1}"
+                        "title": t1,
+                        "summary": s1,
+                        "full_text": f"{t1} {s1}",
+                        "target_seq": nfc(f"BAŞLIK: {t1} | ÖZET: {s1}"),
                     },
                     {
                         "ref_id": 2,
-                        "title": ref2_title,
-                        "summary": summary_2,
-                        "full_text": f"{ref2_title} {summary_2}"
-                    }
-                ]
+                        "title": t2,
+                        "summary": s2,
+                        "full_text": f"{t2} {s2}",
+                        "target_seq": nfc(f"BAŞLIK: {t2} | ÖZET: {s2}"),
+                    },
+                ],
             }
-            dataset.append(record)
+            group.append(rec)
+            all_records.append(rec)
             global_id += 1
 
-    # Shuffle deterministically
-    random.shuffle(dataset)
-    return dataset
+        rng.shuffle(group)
+        train_split.extend(group[:17])
+        val_split.extend(group[17:21])
+        test_split.extend(group[21:])
+
+    rng.shuffle(train_split)
+    rng.shuffle(val_split)
+    rng.shuffle(test_split)
+    return {
+        "raw": all_records,
+        "train": train_split,
+        "val": val_split,
+        "test": test_split,
+    }
 
 
-def split_and_save(dataset: List[Dict[str, Any]], base_dir: Path):
-    raw_dir = base_dir / "data" / "raw"
-    proc_dir = base_dir / "data" / "processed"
-    raw_dir.mkdir(parents=True, exist_ok=True)
+def main():
+    parser = argparse.ArgumentParser(description="Echophobia NLP Stratified Dataset Generator")
+    parser.add_argument("--force", action="store_true", help="Overwrite existing JSON files")
+    args = parser.parse_args()
+
+    project_root = Path(__file__).resolve().parent.parent
+    raw_file = project_root / "data" / "raw" / "telemetry_scenarios_200.json"
+    proc_dir = project_root / "data" / "processed"
+
+    if raw_file.exists() and not args.force:
+        print(f"Dataset already exists at {raw_file}. Pass --force to regenerate.")
+        return
+
+    splits = generate_dataset(SEED)
+    raw_file.parent.mkdir(parents=True, exist_ok=True)
     proc_dir.mkdir(parents=True, exist_ok=True)
 
-    # Save full 200 raw scenarios
-    raw_file = raw_dir / "telemetry_scenarios_200.json"
-    with open(raw_file, "w", encoding="utf-8") as f:
-        json.dump(dataset, f, ensure_ascii=False, indent=2)
-    print(f"Saved {len(dataset)} scenarios to {raw_file}")
-
-    # Split: 70% Train (140), 15% Val (30), 15% Test (30)
-    train_data = dataset[:140]
-    val_data = dataset[140:170]
-    test_data = dataset[170:]
-
-    for name, split in [("train.json", train_data), ("val.json", val_data), ("test.json", test_data)]:
-        target_path = proc_dir / name
-        with open(target_path, "w", encoding="utf-8") as f:
-            json.dump(split, f, ensure_ascii=False, indent=2)
-        print(f"Saved {len(split)} items to {target_path}")
+    raw_file.write_text(json.dumps(splits["raw"], ensure_ascii=False, indent=2), encoding="utf-8")
+    for name in ("train", "val", "test"):
+        out_p = proc_dir / f"{name}.json"
+        out_p.write_text(json.dumps(splits[name], ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"Saved {len(splits[name])} scenarios to {out_p}")
 
 
 if __name__ == "__main__":
-    project_root = Path(__file__).resolve().parent.parent
-    data = generate_dataset()
-    split_and_save(data, project_root)
-    print("Dataset generation completed successfully.")
+    main()

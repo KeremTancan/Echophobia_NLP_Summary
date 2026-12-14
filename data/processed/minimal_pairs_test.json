@@ -1,0 +1,212 @@
+[
+  {
+    "pair_id": "MP_01_WINNER_FLIP",
+    "changed_field": "result + escaped_count",
+    "description": "Aynı 5 batarya ve 7 dakika bağlamında kazanan tarafın Avcıdan Kaçanlara dönmesi (0/3 -> 3/3).",
+    "item_a": {
+      "match_id": "MP_01A",
+      "telemetry": {
+        "result": "HUNTER_VICTORY",
+        "duration_seconds": 420,
+        "duration_formatted": "07:00",
+        "escaped_count": 0,
+        "total_runners": 3,
+        "batteries_placed": 5,
+        "total_batteries": 5,
+        "hunter_downs": 6,
+        "runner_revives": 4
+      },
+      "linearized_input": "özetle: sonuç: AVCI_ZAFERİ | süre: 07:00 | dakika: 7 | kaçan: 0/3 | batarya: 5/5 | düşürme: 6 | kurtarma: 4"
+    },
+    "item_b": {
+      "match_id": "MP_01B",
+      "telemetry": {
+        "result": "RUNNER_VICTORY",
+        "duration_seconds": 420,
+        "duration_formatted": "07:00",
+        "escaped_count": 3,
+        "total_runners": 3,
+        "batteries_placed": 5,
+        "total_batteries": 5,
+        "hunter_downs": 6,
+        "runner_revives": 4
+      },
+      "linearized_input": "özetle: sonuç: KAÇAN_ZAFERİ | süre: 07:00 | dakika: 7 | kaçan: 3/3 | batarya: 5/5 | düşürme: 6 | kurtarma: 4"
+    }
+  },
+  {
+    "pair_id": "MP_02_BATTERY_ZERO_TO_FIVE",
+    "changed_field": "batteries_placed",
+    "description": "Avcı zaferinde sadece batarya sayısının 0/5'ten 5/5'e değişmesi (tam kilit vs. kapıda pusu).",
+    "item_a": {
+      "match_id": "MP_02A",
+      "telemetry": {
+        "result": "HUNTER_VICTORY",
+        "duration_seconds": 390,
+        "duration_formatted": "06:30",
+        "escaped_count": 0,
+        "total_runners": 3,
+        "batteries_placed": 0,
+        "total_batteries": 5,
+        "hunter_downs": 6,
+        "runner_revives": 3
+      },
+      "linearized_input": "özetle: sonuç: AVCI_ZAFERİ | süre: 06:30 | dakika: 6 | kaçan: 0/3 | batarya: 0/5 | düşürme: 6 | kurtarma: 3"
+    },
+    "item_b": {
+      "match_id": "MP_02B",
+      "telemetry": {
+        "result": "HUNTER_VICTORY",
+        "duration_seconds": 390,
+        "duration_formatted": "06:30",
+        "escaped_count": 0,
+        "total_runners": 3,
+        "batteries_placed": 5,
+        "total_batteries": 5,
+        "hunter_downs": 6,
+        "runner_revives": 3
+      },
+      "linearized_input": "özetle: sonuç: AVCI_ZAFERİ | süre: 06:30 | dakika: 6 | kaçan: 0/3 | batarya: 5/5 | düşürme: 6 | kurtarma: 3"
+    }
+  },
+  {
+    "pair_id": "MP_03_ESCAPED_ONE_TO_THREE",
+    "changed_field": "escaped_count",
+    "description": "Kaçan zaferinde yalnızca kurtulan kişi sayısının 1/3'ten 3/3'e çıkması (son kurtulan vs. tam kadro).",
+    "item_a": {
+      "match_id": "MP_03A",
+      "telemetry": {
+        "result": "RUNNER_VICTORY",
+        "duration_seconds": 300,
+        "duration_formatted": "05:00",
+        "escaped_count": 1,
+        "total_runners": 3,
+        "batteries_placed": 5,
+        "total_batteries": 5,
+        "hunter_downs": 4,
+        "runner_revives": 2
+      },
+      "linearized_input": "özetle: sonuç: KAÇAN_ZAFERİ | süre: 05:00 | dakika: 5 | kaçan: 1/3 | batarya: 5/5 | düşürme: 4 | kurtarma: 2"
+    },
+    "item_b": {
+      "match_id": "MP_03B",
+      "telemetry": {
+        "result": "RUNNER_VICTORY",
+        "duration_seconds": 300,
+        "duration_formatted": "05:00",
+        "escaped_count": 3,
+        "total_runners": 3,
+        "batteries_placed": 5,
+        "total_batteries": 5,
+        "hunter_downs": 4,
+        "runner_revives": 2
+      },
+      "linearized_input": "özetle: sonuç: KAÇAN_ZAFERİ | süre: 05:00 | dakika: 5 | kaçan: 3/3 | batarya: 5/5 | düşürme: 4 | kurtarma: 2"
+    }
+  },
+  {
+    "pair_id": "MP_04_DURATION_SHORT_TO_LONG",
+    "changed_field": "duration_seconds",
+    "description": "Avcı zaferinde yalnızca sürenin 02:00'dan 09:00'a çıkması (yıldırım avı vs. yıpratma savaşı).",
+    "item_a": {
+      "match_id": "MP_04A",
+      "telemetry": {
+        "result": "HUNTER_VICTORY",
+        "duration_seconds": 120,
+        "duration_formatted": "02:00",
+        "escaped_count": 0,
+        "total_runners": 3,
+        "batteries_placed": 1,
+        "total_batteries": 5,
+        "hunter_downs": 4,
+        "runner_revives": 1
+      },
+      "linearized_input": "özetle: sonuç: AVCI_ZAFERİ | süre: 02:00 | dakika: 2 | kaçan: 0/3 | batarya: 1/5 | düşürme: 4 | kurtarma: 1"
+    },
+    "item_b": {
+      "match_id": "MP_04B",
+      "telemetry": {
+        "result": "HUNTER_VICTORY",
+        "duration_seconds": 540,
+        "duration_formatted": "09:00",
+        "escaped_count": 0,
+        "total_runners": 3,
+        "batteries_placed": 1,
+        "total_batteries": 5,
+        "hunter_downs": 4,
+        "runner_revives": 1
+      },
+      "linearized_input": "özetle: sonuç: AVCI_ZAFERİ | süre: 09:00 | dakika: 9 | kaçan: 0/3 | batarya: 1/5 | düşürme: 4 | kurtarma: 1"
+    }
+  },
+  {
+    "pair_id": "MP_05_BATTERY_ONE_TO_THREE",
+    "changed_field": "batteries_placed",
+    "description": "Orta süreli Avcı zaferinde batarya sayısının 1/5'ten 3/5'e çıkması (sayısal sadakat sınaması).",
+    "item_a": {
+      "match_id": "MP_05A",
+      "telemetry": {
+        "result": "HUNTER_VICTORY",
+        "duration_seconds": 360,
+        "duration_formatted": "06:00",
+        "escaped_count": 0,
+        "total_runners": 3,
+        "batteries_placed": 1,
+        "total_batteries": 5,
+        "hunter_downs": 5,
+        "runner_revives": 2
+      },
+      "linearized_input": "özetle: sonuç: AVCI_ZAFERİ | süre: 06:00 | dakika: 6 | kaçan: 0/3 | batarya: 1/5 | düşürme: 5 | kurtarma: 2"
+    },
+    "item_b": {
+      "match_id": "MP_05B",
+      "telemetry": {
+        "result": "HUNTER_VICTORY",
+        "duration_seconds": 360,
+        "duration_formatted": "06:00",
+        "escaped_count": 0,
+        "total_runners": 3,
+        "batteries_placed": 3,
+        "total_batteries": 5,
+        "hunter_downs": 5,
+        "runner_revives": 2
+      },
+      "linearized_input": "özetle: sonuç: AVCI_ZAFERİ | süre: 06:00 | dakika: 6 | kaçan: 0/3 | batarya: 3/5 | düşürme: 5 | kurtarma: 2"
+    }
+  },
+  {
+    "pair_id": "MP_06_ESCAPED_ONE_TO_TWO",
+    "changed_field": "escaped_count",
+    "description": "Kaçan zaferinde tek kurtulan (1/3) ile iki kurtulan (2/3) ayrımı.",
+    "item_a": {
+      "match_id": "MP_06A",
+      "telemetry": {
+        "result": "RUNNER_VICTORY",
+        "duration_seconds": 480,
+        "duration_formatted": "08:00",
+        "escaped_count": 1,
+        "total_runners": 3,
+        "batteries_placed": 5,
+        "total_batteries": 5,
+        "hunter_downs": 6,
+        "runner_revives": 4
+      },
+      "linearized_input": "özetle: sonuç: KAÇAN_ZAFERİ | süre: 08:00 | dakika: 8 | kaçan: 1/3 | batarya: 5/5 | düşürme: 6 | kurtarma: 4"
+    },
+    "item_b": {
+      "match_id": "MP_06B",
+      "telemetry": {
+        "result": "RUNNER_VICTORY",
+        "duration_seconds": 480,
+        "duration_formatted": "08:00",
+        "escaped_count": 2,
+        "total_runners": 3,
+        "batteries_placed": 5,
+        "total_batteries": 5,
+        "hunter_downs": 6,
+        "runner_revives": 4
+      },
+      "linearized_input": "özetle: sonuç: KAÇAN_ZAFERİ | süre: 08:00 | dakika: 8 | kaçan: 2/3 | batarya: 5/5 | düşürme: 6 | kurtarma: 4"
+    }
+  }
+]

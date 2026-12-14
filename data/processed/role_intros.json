@@ -1,0 +1,50 @@
+[
+  {
+    "role": "HUNTER",
+    "map_zone": "Terk Edilmiş Şantiye",
+    "battery_goal": 5,
+    "runner_count": 3,
+    "title": "HUNT THE SILENCE!",
+    "briefing": "3 kaçan karanlıkta 5 batarya arıyor; ses dalgalarını izle ve sunağı açmadan avı bitir."
+  },
+  {
+    "role": "HUNTER",
+    "map_zone": "Karanlık İskele",
+    "battery_goal": 5,
+    "runner_count": 3,
+    "title": "FOLLOW THE ECHOES!",
+    "briefing": "Her adım bir yankı bırakır; 3 kurban 5 bataryayı tamamlamadan çıkış kapısını mühürle."
+  },
+  {
+    "role": "HUNTER",
+    "map_zone": "Sisli İnşaat Alanı",
+    "battery_goal": 5,
+    "runner_count": 3,
+    "title": "PREVENT THE RITUAL!",
+    "briefing": "Sunağa 5 batarya ulaşırsa kapı açılır; yankıları dinle ve 3 kaçanın izini sür."
+  },
+  {
+    "role": "RUNNER",
+    "map_zone": "Terk Edilmiş Şantiye",
+    "battery_goal": 5,
+    "runner_count": 3,
+    "title": "STAY QUIET, ESCAPE!",
+    "briefing": "3 kişilik ekibinle 5 bataryayı topla, jeneratörü şarj et ve Avcıya ses vermeden kaç."
+  },
+  {
+    "role": "RUNNER",
+    "map_zone": "Karanlık İskele",
+    "battery_goal": 5,
+    "runner_count": 3,
+    "title": "CHARGE THE ALTAR!",
+    "briefing": "Avcı ses dalgalarını takip ediyor; sessiz kal, 5 bataryayı sunağa taşı ve ekibini kurtar."
+  },
+  {
+    "role": "RUNNER",
+    "map_zone": "Sisli İnşaat Alanı",
+    "battery_goal": 5,
+    "runner_count": 3,
+    "title": "SURVIVE THE ECHO!",
+    "briefing": "5 batarya özgürlüğün anahtarı; düşen takım arkadaşlarını kaldır ve karanlıktan sağ çık."
+  }
+]
